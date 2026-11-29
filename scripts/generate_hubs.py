@@ -46,6 +46,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from seo_common import fit_title, fit_desc, write_sitemap
+# Alias ingredient slugs folded into a canonical monograph (functions/_middleware.js 301s
+# them): a page still on disk under one is neither listed in a hub nor written to the sitemap.
+from generate_seo_pages import RETIRED_INGREDIENT_SLUGS
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
@@ -309,9 +312,13 @@ def render_dirlist(entries, prefix="", data_desc=False):
     return '      <ul class="dirlist">\n%s\n      </ul>' % "\n".join(items)
 
 
+def is_retired(sec, path):
+    return sec["kind"] == "ingredient" and path.stem in RETIRED_INGREDIENT_SLUGS
+
+
 def build_section(sec):
     d = ROOT / sec["slug"]
-    pages = sorted(p for p in d.glob("*.html") if p.stem != "index")
+    pages = sorted(p for p in d.glob("*.html") if p.stem != "index" and not is_retired(sec, p))
     if not pages:
         sys.exit("no pages found in %s/" % sec["slug"])
 
@@ -426,7 +433,7 @@ def rebuild_sitemap(ranges_by_section):
             range_url = "%s/%s/%s/" % (BASE, sec["slug"], info["slug"])
             entries.append((range_url, d / info["slug"] / "index.html", "weekly", "0.7"))
         for p in sorted(d.glob("*.html")):
-            if p.stem == "index":
+            if p.stem == "index" or is_retired(sec, p):
                 continue
             entries.append(("%s/%s/%s" % (BASE, sec["slug"], p.stem), p, "monthly", priority))
     return write_sitemap(ROOT, entries)

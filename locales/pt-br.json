@@ -5,6 +5,12 @@
   "by": "claude-fable-5-1",
   "at": "2026-09-18"
  },
+ "00ba094e48989721": {
+  "src": "What it holds",
+  "t": "O que contém",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "01c9b9a4a9a74139": {
   "src": "§ FAQ · Frequently Asked Questions",
   "t": "§ FAQ · Perguntas frequentes",
@@ -71,6 +77,18 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "051b040d3175ff39": {
+  "src": "Teams that need supplement label data as structured, traceable tables:",
+  "t": "Equipes que precisam de dados de rótulos de suplementos em tabelas estruturadas e rastreáveis:",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "06949780af0f69ac": {
+  "src": "{0} ({1} set)",
+  "t": "{0} ({1} marcados)",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "0714a401bba3ac0f": {
   "src": "↻ Send another message",
   "t": "↻ Enviar outra mensagem",
@@ -101,6 +119,12 @@
   "by": "claude-fable-5-1",
   "at": "2026-09-19"
  },
+ "0a7aaf76da02a0c4": {
+  "src": "SuppDB free sample ({0} products)",
+  "t": "Amostra gratuita do SuppDB ({0} produtos)",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "0b42db8842c0f799": {
   "src": "top {0} of {1} brands",
   "t": "as {0} primeiras de {1} marcas",
@@ -119,6 +143,12 @@
   "by": "claude-fable-5-1",
   "at": "2026-09-19"
  },
+ "0c5ba882eee23ee6": {
+  "src": "Who it is for",
+  "t": "Para quem é",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "0cac679506f47fb8": {
   "src": "{0} is a {1} supplement from {2} at {3} mL per serving across {4} ingredients. Normalized supplement facts for all {5} ingredients…",
   "t": "{0} é um suplemento no formato {1} de {2}, com {3} mL por porção e {4} ingredientes. Informação nutricional normalizada de todos os {5} ingredientes…",
@@ -131,11 +161,29 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "0e162adf756f6197": {
+  "src": "{0} supplement × drug and supplement × supplement interactions, each with severity, effect and a cited public-domain source; the per-product percentage of the tolerable upper limit with over-limit flags ({1} products exceed a limit); condition contraindications; and WADA doping flags. It comes as relational SQLite, CSV and JSON and is an instant download after payment. It is reference data, not medical advice.",
+  "t": "{0} interações suplemento × medicamento e suplemento × suplemento, cada uma com gravidade, efeito e uma fonte de domínio público citada; o percentual do limite superior tolerável por produto, com sinalizações de excesso ({1} produtos ultrapassam um limite); contraindicações por condição; e sinalizações de doping WADA. É entregue como SQLite relacional, CSV e JSON e é um download imediato após o pagamento. São dados de referência, não aconselhamento médico.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "0e42305b95eca607": {
+  "src": "Compounds with PubChem chemistry",
+  "t": "Compostos com química do PubChem",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "0efc2e6be4c23b9a": {
   "src": "Overview",
   "t": "Visão geral",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "0f7af5366e038bb0": {
+  "src": "Proprietary-blend flags",
+  "t": "Sinalizações de mistura proprietária",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "0fc7f2ad29936821": {
   "src": "Pricing &amp; Licensing",
@@ -160,6 +208,12 @@
   "t": "Todas as doses convertidas em miligramas — {0}, {1} e {2} específico de cada substância tratados corretamente. Doses não divulgadas de misturas proprietárias são sinalizadas, não descartadas em silêncio.",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "1178cafbd64bbbfa": {
+  "src": "integer",
+  "t": "inteiro",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "1206f413a95fab76": {
   "src": "Real Supplement{0}Labels,{1} <2>normalized</2><3>.</3>",
@@ -323,6 +377,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "1fdc7bed8d551369": {
+  "src": "The catalog is rebuilt from NIH DSLD on the fifth day of every month, and buyers always receive the newest monthly build. The latest edition with published counts is {0}, released on {1}; the free sample is from edition {2}.",
+  "t": "O catálogo é reconstruído a partir do NIH DSLD no quinto dia de cada mês, e os compradores sempre recebem a versão mensal mais recente. A última edição com contagens publicadas é a {0}, lançada em {1}; a amostra gratuita é da edição {2}.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "20778fc2e70afe2d": {
   "src": "{0} product labels from P in SuppDB's product directory, including {1}, {2}, {3}.",
   "t": "{0} rótulos de produtos com P no diretório de produtos do SuppDB, incluindo {1}, {2}, {3}.",
@@ -365,6 +425,18 @@
   "by": "claude-fable-5-1",
   "at": "2026-09-19"
  },
+ "2457ee6b55d6fac6": {
+  "src": "Specific form as listed on the label, such as Magnesium Bisglycinate",
+  "t": "Forma específica conforme listada no rótulo, por exemplo Magnesium Bisglycinate",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "24ca670a1c837627": {
+  "src": "{0} examples",
+  "t": "{0} exemplos",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "259823a42aefbc2d": {
   "src": "{0} appears in {1} SuppDB product, most often as {2} and {3}. Per-serving dose is…",
   "t": "{0} aparece em {1} produto do SuppDB, mais frequentemente como {2} e {3}. Dose por porção:…",
@@ -388,6 +460,12 @@
   "t": "Dois ingredientes de perto: magnésio e cafeína",
   "by": "claude-fable-5-1",
   "at": "2026-09-19"
+ },
+ "2804d9f16a38553f": {
+  "src": "Formats",
+  "t": "Formatos",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "28aafac9ae4123e5": {
   "src": "{0} is a {1} supplement from {2} at {3} {4} per serving, led by {5} at {6} mg. Normalized…",
@@ -425,6 +503,18 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "2ce746e29938ae2e": {
+  "src": "SuppDB free interactions sample",
+  "t": "Amostra gratuita de interações do SuppDB",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "2dac439771b35f71": {
+  "src": "SuppDB leads with its Safety &amp; Interaction Layer — {0} supplement × drug interactions, per-product % of the tolerable upper limit, condition contraindications and WADA flags — on top of a structured catalog of {1} real supplement &amp; nootropic products from {2} brands, built exclusively from the public NIH Dietary Supplement Label Database (DSLD). Every active ingredient is normalized to milligrams, proprietary blends are flagged where the dose is hidden, and each compound is enriched with NIH PubChem chemistry — with a source label URL on every record so any fact can be re-verified. Every interaction in the <3>Safety layer</3> is cited to its public-domain source.",
+  "t": "O SuppDB começa pela sua Camada de segurança &amp; interações — {0} interações suplemento × medicamento, % do limite superior tolerável por produto, contraindicações por condição e sinalizações WADA — sobre um catálogo estruturado de {1} produtos reais de suplementos &amp; nootrópicos de {2} marcas, construído exclusivamente a partir do banco de dados público NIH Dietary Supplement Label Database (DSLD). Todo ingrediente ativo é normalizado em miligramas, misturas proprietárias são sinalizadas quando a dose é ocultada, e cada composto é enriquecido com química NIH PubChem — com a URL do rótulo de origem em todos os registros, para que qualquer fato possa ser verificado novamente. Cada interação da <3>camada de segurança</3> é citada com sua fonte de domínio público.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "2e0190109745c366": {
   "src": "Product directory — A — {0} product labels | SuppDB",
   "t": "Diretório de produtos — A — {0} rótulos de produtos | SuppDB",
@@ -437,6 +527,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "2ea5ce9c6621b6c5": {
+  "src": "SuppDB is a structured dataset of real supplement and nootropic product labels, built only from the public NIH Dietary Supplement Label Database (DSLD). The full snapshot covers {0} products from {1} brands and {2} active-ingredient records. Every dose is normalized to milligrams, and every record carries the DSLD label ID and URL it came from.",
+  "t": "O SuppDB é um conjunto de dados estruturado de rótulos reais de suplementos e nootrópicos, construído apenas a partir do banco de dados público NIH Dietary Supplement Label Database (DSLD). O snapshot completo abrange {0} produtos de {1} marcas e {2} registros de ingredientes ativos. Toda dose é normalizada em miligramas, e todo registro traz o ID e a URL do rótulo DSLD de onde veio.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "2f11971e4e2fbd52": {
   "src": "Reference values are the NIH Office of Dietary Supplements adult RDA or AI and tolerable upper intake level (UL), stored per nutrient in milligrams. Comparisons are per labelled serving, not per day, and only listings with a stated amount are counted. Exceeding the RDA is common and often intended; the UL for magnesium applies to supplemental intake only and the UL for niacin to nicotinic acid, so read these as label facts, not as a safety verdict. Some products are formulated for use under medical supervision.",
   "t": "Os valores de referência são a RDA ou AI para adultos e o limite máximo de ingestão tolerável (UL) do NIH Office of Dietary Supplements, armazenados por nutriente em miligramas. As comparações são por porção rotulada, não por dia, e só registros com quantidade declarada são contados. Exceder a RDA é comum e muitas vezes intencional; o UL do magnésio se aplica apenas à ingestão suplementar e o UL da niacina ao ácido nicotínico, então leia esses números como fatos de rótulo, não como um veredito de segurança. Alguns produtos são formulados para uso sob supervisão médica.",
@@ -448,6 +544,18 @@
   "t": "{0} monografias de ingredientes com C no diretório de ingredientes do SuppDB, incluindo {1}, {2}, {3}.",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "30564f78ce031619": {
+  "src": "The free sample is a flat table with one row per active ingredient. These are its main columns; coverage is the share of the full dataset with a value.",
+  "t": "A amostra gratuita é uma tabela plana com uma linha por ingrediente ativo. Estas são as colunas principais; a cobertura é a parcela do conjunto de dados completo que tem um valor.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "30b46a88d75fc113": {
+  "src": "How often is the data updated?",
+  "t": "Com que frequência os dados são atualizados?",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "30d8215676a84eb1": {
   "src": "{0} is a {1} supplement from {2} at {3} mg per serving, led by {4} at {5} mg. Normalized supplement facts for all {6}",
@@ -466,6 +574,12 @@
   "t": "Métricas principais",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "321114cffdb4d33a": {
+  "src": "DSLD category, such as mineral, vitamin, botanical or amino acid",
+  "t": "Categoria DSLD, por exemplo mineral, vitamin, botanical ou amino acid",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "328691e73f4f3f68": {
   "src": "Normalized supplement facts record for {0}: {1}, {2} mg serving size, verified against NIH DSLD label {3}.",
@@ -491,11 +605,23 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "341ec0dcd6b49487": {
+  "src": "What does the {0} Safety &amp; Interaction Layer add?",
+  "t": "O que a Camada de segurança &amp; interações de {0} acrescenta?",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "34ac37f56e147bf6": {
   "src": "Back to home",
   "t": "Voltar ao início",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "3557e8981e7a9f9b": {
+  "src": "Latest edition with published counts: {0}, released on {1}. The free sample is from edition {2}. The counts on this page are minimums and are raised by hand when a refresh moves them, never automatically.",
+  "t": "Última edição com contagens publicadas: {0}, lançada em {1}. A amostra gratuita é da edição {2}. As contagens desta página são mínimas e são atualizadas manualmente quando uma atualização as altera, nunca automaticamente.",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "356be0df3702e44b": {
   "src": "{0} is a {1} supplement from {2} at {3} {4} per serving across {5} ingredients.",
@@ -551,6 +677,30 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "3d026e05ea1849f7": {
+  "src": "Canonical ingredient name (the DSLD ingredient group), such as Magnesium",
+  "t": "Nome canônico do ingrediente (o grupo de ingredientes do DSLD), por exemplo Magnesium",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "3deb7456519697ec": {
+  "src": "Type",
+  "t": "Tipo",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "3ea94e5d0a17c25f": {
+  "src": "Updates and editions",
+  "t": "Atualizações e edições",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "3eb6390a7d09835a": {
+  "src": "Free sample",
+  "t": "Amostra gratuita",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "3ecbd287fe55b668": {
   "src": "<0>Per-product % of the Tolerable Upper Limit</0> with over-limit flags — computed from mg-normalized doses against NIH DRI limits; flags the {1} products that exceed a safe ceiling.",
   "t": "<0>% do limite superior tolerável por produto</0> com sinalização de excesso — calculado a partir das doses normalizadas em mg em relação aos limites NIH DRI; sinaliza os {1} produtos que ultrapassam um teto seguro.",
@@ -569,6 +719,12 @@
   "by": "claude-fable-5-1",
   "at": "2026-09-18"
  },
+ "404dd08184518ae2": {
+  "src": "Active-ingredient records",
+  "t": "Registros de ingredientes ativos",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "408d6771c49efe7c": {
   "src": "{0} is a {1} supplement from {2} at {3} {4} per serving across {5} ingredients. Normalized supplement facts…",
   "t": "{0} é um suplemento no formato {1} de {2}, com {3} {4} por porção e {5} ingredientes. Informação nutricional normalizada…",
@@ -586,6 +742,12 @@
   "t": "Tipo de ingrediente",
   "by": "claude-fable-5-1",
   "at": "2026-09-19"
+ },
+ "435ab19954f86b8e": {
+  "src": "Interactions (Safety layer)",
+  "t": "Interações (camada de segurança)",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "441ef6fcf59ad84a": {
   "src": "BROWSE BY RANGE",
@@ -629,6 +791,12 @@
   "by": "claude-fable-5-1",
   "at": "2026-09-18"
  },
+ "4748332ed2459259": {
+  "src": "How are proprietary blends handled?",
+  "t": "Como as misturas proprietárias são tratadas?",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "475258a41c47a724": {
   "src": "Not assigned / Complex botanical extract",
   "t": "Não atribuído / extrato botânico complexo",
@@ -646,6 +814,24 @@
   "t": "Se você precisa de formatos de esquema personalizados, acesso via API ou faturamento corporativo, fale diretamente com nossa equipe em {0}.",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "47efab1b576f9cf5": {
+  "src": "Builders of ingredient and dose comparison tools, including proprietary-blend transparency.",
+  "t": "Criadores de ferramentas de comparação de ingredientes e doses, incluindo transparência de misturas proprietárias.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "48268aa302a54a07": {
+  "src": "Product name as listed on the NIH DSLD label",
+  "t": "Nome do produto conforme listado no rótulo do NIH DSLD",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "48db37dcc4e85f48": {
+  "src": "Units are converted per substance: mcg and g are scaled, and IU is converted with the factor for that nutrient (Vitamin D {0} IU becomes {1} mg), not with one flat factor. Ingredients whose dose the label hides inside a proprietary blend are kept and flagged, never dropped or estimated.",
+  "t": "As unidades são convertidas por substância: mcg e g são escalonados, e UI é convertida com o fator daquele nutriente (vitamina D: {0} UI equivalem a {1} mg), não com um único fator fixo. Ingredientes cuja dose o rótulo oculta dentro de uma mistura proprietária são mantidos e sinalizados, nunca descartados nem estimados.",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "4982104e672f2af2": {
   "src": "Proprietary blends",
@@ -755,11 +941,23 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "50baf779e14c5a3f": {
+  "src": "SuppDB is a label-facts and chemistry dataset. DSLD labels carry no retail price, so there is no price column. Doses are what the label states, not recommendations, and nothing here is medical advice.",
+  "t": "O SuppDB é um conjunto de dados de informações de rótulo e química. Os rótulos do DSLD não trazem preço de venda, então não há coluna de preço. As doses são o que o rótulo declara, não recomendações, e nada aqui é aconselhamento médico.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "5109d21eef6e4458": {
   "src": "Supplements &amp; nootropics dataset provider — real NIH DSLD labels normalized to mg dosages with NIH PubChem chemistry, plus a safety layer of drug interactions, tolerable-upper-limit scores and contraindications.",
   "t": "Fornecedor de conjunto de dados de suplementos &amp; nootrópicos — rótulos reais do NIH DSLD normalizados em doses em mg com química NIH PubChem, mais uma camada de segurança com interações medicamentosas, percentuais do limite superior tolerável e contraindicações.",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "51c1693b734e2827": {
+  "src": "The sample also has {0}, {1}, {2}, {3} and {4}, plus three Safety-layer teaser columns per product: {5}, {6} and {7}. The full snapshot splits the same data into six relational tables ({8}, {9}, {10}, {11}, {12}, {13}) as SQLite, CSV and JSON. Every column is described in the <14>data dictionary</14>.",
+  "t": "A amostra também tem {0}, {1}, {2}, {3} e {4}, além de três colunas de prévia da camada de segurança por produto: {5}, {6} e {7}. O snapshot completo divide os mesmos dados em seis tabelas relacionais ({8}, {9}, {10}, {11}, {12}, {13}) em SQLite, CSV e JSON. Cada coluna é descrita no <14>dicionário de dados</14>.",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "525206052b4f2c76": {
   "src": "{0} by {1} | SuppDB",
@@ -790,6 +988,12 @@
   "t": "Sim",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "53b0a1b2fadf4e04": {
+  "src": "number",
+  "t": "número",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "54d37cd1fd36cb82": {
   "src": "Structured supplement dataset: {0} real products from {1} brands, doses normalized to mg, proprietary blends flagged, enriched with NIH PubChem chemistry.",
@@ -833,6 +1037,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "57d44c3959f182b2": {
+  "src": "Brand or manufacturer as printed on the label",
+  "t": "Marca ou fabricante conforme impresso no rótulo",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "588a8163713e39e9": {
   "src": "Delivered by email within {0} h · interactions · upper-limit % · contraindications",
   "t": "Entregue por e-mail em até {0} h · interações · % do limite superior · contraindicações",
@@ -850,6 +1060,12 @@
   "t": "Os valores de referência dos rótulos na amostra registram um limite superior de segurança de até {0} mg.",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "59863033829dadf4": {
+  "src": "Products over an upper limit (Safety layer)",
+  "t": "Produtos acima de um limite superior (camada de segurança)",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "59907de924cff070": {
   "src": "Instant download · interactions · upper-limit % · contraindications",
@@ -869,6 +1085,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "5b568938f9a9f174": {
+  "src": "When a label hides an ingredient's dose inside a proprietary blend, the ingredient is kept and flagged with is_proprietary_blend = {0}, and its amount_per_serving_mg is {1}. SuppDB never estimates the hidden dose, so you can count or filter the hidden-dose ingredients instead of losing them.",
+  "t": "Quando um rótulo oculta a dose de um ingrediente dentro de uma mistura proprietária, o ingrediente é mantido e sinalizado com is_proprietary_blend = {0}, e seu amount_per_serving_mg é {1}. O SuppDB nunca estima a dose oculta, então você pode contar ou filtrar os ingredientes com dose oculta em vez de perdê-los.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "5b8d2481ae4f0b44": {
   "src": "Part of the DataEngineered catalog →",
   "t": "Parte do catálogo DataEngineered →",
@@ -880,6 +1102,12 @@
   "t": "Ingredientes de {0}, um suplemento {1} de {2}: {3} ingrediente a {4} {5}…",
   "by": "claude-fable-5-1",
   "at": "2026-09-18"
+ },
+ "5cfacb4157c955b1": {
+  "src": "§ {0} · The Dataset · Who It Is For · Row Counts",
+  "t": "§ {0} · O conjunto de dados · Para quem é · Contagens de linhas",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "5d2e5886de41b746": {
   "src": "Bug Report / Data Quality Feedback",
@@ -916,6 +1144,12 @@
   "t": "Suplementos em números a partir de {0} rótulos NIH DSLD: os ingredientes mais comuns, participação de produtos com blends proprietários, doses versus a ingestão diária de referência e o limite máximo, formas, formas de magnésio, cafeína por porção. Livre para citar e incorporar.",
   "by": "claude-fable-5-1",
   "at": "2026-09-19"
+ },
+ "5f2c43ec78fc3947": {
+  "src": "Analysts doing formulation, market and assortment research across brands and ingredient categories.",
+  "t": "Analistas que pesquisam formulações, mercados e sortimentos entre marcas e categorias de ingredientes.",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "5ffec519b0f69761": {
   "src": "{0} appears in {1} SuppDB products, most often as {2} and {3}. Per-serving doses range…",
@@ -977,6 +1211,12 @@
   "by": "claude-fable-5-1",
   "at": "2026-09-18"
  },
+ "65ba00e95e60fb89": {
+  "src": "Column",
+  "t": "Coluna",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "65ff49590072022c": {
   "src": "{0} is a {1} supplement from {2} at {3} {4} per serving, led by {5} at {6} mg. Normalized supplement…",
   "t": "{0} é um suplemento no formato {1} de {2}, com {3} {4} por porção, liderado por {5} com {6} mg. Informação nutricional…",
@@ -1001,6 +1241,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "67812533bf391b89": {
+  "src": "The {0} edition holds {1} products from {2} brands, {3} active-ingredient records and {4} distinct compounds. Free sample downloads: <5>suppdb_sample.csv</5> ({6} ingredient records from {7} products) and <8>interactions_sample.csv</8> ({9} example interactions). The same sample is on <10>Kaggle</10> and <11>Hugging Face</11>.",
+  "t": "A edição {0} contém {1} produtos de {2} marcas, {3} registros de ingredientes ativos e {4} compostos distintos. Downloads da amostra gratuita: <5>suppdb_sample.csv</5> ({6} registros de ingredientes de {7} produtos) e <8>interactions_sample.csv</8> ({9} interações de exemplo). A mesma amostra está no <10>Kaggle</10> e no <11>Hugging Face</11>.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "67f8d025b5a8499c": {
   "src": "Ingredient directory — B — {0} ingredient monographs | SuppDB",
   "t": "Diretório de ingredientes — B — {0} monografias de ingredientes | SuppDB",
@@ -1019,6 +1265,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "6a82eeacbbccc5d5": {
+  "src": "Set when the label hides the ingredient's dose inside a blend",
+  "t": "Marcado quando o rótulo oculta a dose do ingrediente dentro de uma mistura",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "6b21fb791ac05170": {
   "src": "About",
   "t": "Sobre",
@@ -1036,6 +1288,12 @@
   "t": "Supp<0>DB</0>",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "6b871cabaf1ff431": {
+  "src": "supplement drug interactions",
+  "t": "interações entre suplementos e medicamentos",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "6c265db37ec56695": {
   "src": "{0} ingredient monographs from M in SuppDB's ingredient directory, including {1}, {2}, {3}.",
@@ -1061,6 +1319,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "6d5b4c5aab6e789c": {
+  "src": "Data engineers who want relational product, brand, compound, synonym and source tables with label-level provenance.",
+  "t": "Engenheiros de dados que querem tabelas relacionais de produtos, marcas, compostos, sinônimos e fontes com procedência no nível do rótulo.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "6d62201d77fc48cd": {
   "src": "{0} is a {1} supplement from {2} at {3} mL per serving, led by {4} at {5} mg.",
   "t": "{0} é um suplemento no formato {1} de {2}, com {3} mL por porção, liderado por {4} com {5} mg.",
@@ -1072,6 +1336,12 @@
   "t": "mg / porção",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "6d9bbbf465a0cf52": {
+  "src": "UPC or GTIN barcode; a DSLD placeholder where the label prints none",
+  "t": "Código de barras UPC ou GTIN; um marcador DSLD quando o rótulo não imprime nenhum",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "6de42c187c85df3b": {
   "src": "This SuppDB record normalizes {0} active ingredient from {1}'s {2} label as a {3} supplement at {4} {5} per serving.",
@@ -1109,6 +1379,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "7113ecbff2f05fd5": {
+  "src": "Pharmacy, telehealth and supplement-stack apps that check drug interactions and upper limits (with the Safety layer).",
+  "t": "Apps de farmácia, telessaúde e acompanhamento de suplementos que verificam interações medicamentosas e limites superiores (com a camada de segurança).",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "71411bd2e0fcb1d5": {
   "src": "How doses compare with reference intakes",
   "t": "Como as doses se comparam às ingestões de referência",
@@ -1120,6 +1396,18 @@
   "t": "<0>Nada é estimado.</0> Quantidades, formas, indicadores de blend e número de porções são os valores do próprio rótulo, conforme registrados pelo DSLD. Quando um rótulo não declara quantidade, o registro fica excluído dos números de dose, e cada seção indica seu denominador.",
   "by": "claude-fable-5-1",
   "at": "2026-09-19"
+ },
+ "7242a1cd6e43673e": {
+  "src": "NIH DRI tolerable upper intake level in mg; NULL where none is established",
+  "t": "Limite superior tolerável de ingestão das DRI do NIH em mg; NULL quando não há nenhum estabelecido",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "7242ad9df410df02": {
+  "src": "Physical form, such as Capsule, Tablet, Powder, Softgel or Liquid",
+  "t": "Forma física, por exemplo Capsule, Tablet, Powder, Softgel ou Liquid",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "7254366580183767": {
   "src": "{0} product labels from M in SuppDB's product directory, including {1}, {2}, {3}.",
@@ -1151,6 +1439,18 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "7544297a96a6b0e1": {
+  "src": "§ {0} · Fields · Updates",
+  "t": "§ {0} · Campos · Atualizações",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "75f14c6e6e5e2713": {
+  "src": "Yes. The free sample (samples/suppdb_sample.csv) holds {0} ingredient records from {1} products and {2} brands, with the columns listed in the field table above, and samples/interactions_sample.csv adds {3} example interactions. The sample is licensed CC BY-NC {4} and is also published on Kaggle and Hugging Face.",
+  "t": "Sim. A amostra gratuita (samples/suppdb_sample.csv) contém {0} registros de ingredientes de {1} produtos e {2} marcas, com as colunas listadas na tabela de campos acima, e samples/interactions_sample.csv acrescenta {3} interações de exemplo. A amostra tem licença CC BY-NC {4} e também está publicada no Kaggle e no Hugging Face.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "763ed62b897e691b": {
   "src": "{0} by DC",
   "t": "{0}, da DC",
@@ -1168,6 +1468,12 @@
   "t": "Norm. mg",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "77614cdc0b38720e": {
+  "src": "Chemistry comes from NIH PubChem (CID, molecular formula and weight, canonical SMILES, InChIKey) and reference intakes from the NIH Dietary Reference Intakes. Both are filled only where an official value exists and stay NULL otherwise. Every record keeps its DSLD label ID and the URL of the label page it came from, so any value can be checked against the original label.",
+  "t": "A química vem do NIH PubChem (CID, fórmula e massa moleculares, SMILES canônico, InChIKey) e as ingestões de referência vêm das Dietary Reference Intakes do NIH. Ambas são preenchidas apenas quando existe um valor oficial e ficam NULL caso contrário. Todo registro mantém o ID do rótulo DSLD e a URL da página do rótulo de onde veio, para que qualquer valor possa ser conferido com o rótulo original.",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "776386e54362fe09": {
   "src": "Dosage Normalization + Blend Flags",
@@ -1205,17 +1511,35 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "7a10c9314e65ad49": {
+  "src": "SuppDB turns the NIH Dietary Supplement Label Database (DSLD), the public database of supplement labels kept by the U.S. National Institutes of Health, into tables you can query. Each record is one active ingredient on one product label: the brand and product name as printed, the physical form and serving size, the ingredient both as its DSLD ingredient group and as the specific form on the label, its category, and its dose per serving converted to milligrams.",
+  "t": "O SuppDB transforma o NIH Dietary Supplement Label Database (DSLD), o banco de dados público de rótulos de suplementos mantido pelos National Institutes of Health dos EUA, em tabelas que você pode consultar. Cada registro é um ingrediente ativo em um rótulo de produto: a marca e o nome do produto como impressos, a forma física e o tamanho da porção, o ingrediente tanto como grupo de ingredientes do DSLD quanto na forma específica do rótulo, sua categoria e sua dose por porção convertida em miligramas.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "7a181cd3794de5a0": {
   "src": "mg dosage normalization",
   "t": "normalização de doses em mg",
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "7a23733c17552db0": {
+  "src": "Counts for the full dataset are minimums; the free sample's counts are exact.",
+  "t": "As contagens do conjunto de dados completo são mínimas; as da amostra gratuita são exatas.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "7ab6b7e48cec6ce4": {
   "src": "Get the Dataset",
   "t": "Obter o conjunto de dados",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "7b36f2c1a9edaef2": {
+  "src": "Supplement products",
+  "t": "Produtos de suplementos",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "7b5fbb291618eb17": {
   "src": "Sold under the {0} and {1} labels in this sample.",
@@ -1289,11 +1613,23 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "805c90e404043d26": {
+  "src": "Units per serving, such as two capsules",
+  "t": "Unidades por porção, por exemplo duas cápsulas",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "806e9f2414b7564c": {
   "src": "Ingredient type is the NIH DSLD ingredient group of each active. A product counts once per type it contains, so shares sum to more than {0}.",
   "t": "O tipo de ingrediente é o grupo de ingrediente do NIH DSLD de cada ativo. Um produto conta uma vez por tipo que contém, então as participações somam mais de {0}.",
   "by": "claude-fable-5-1",
   "at": "2026-09-19"
+ },
+ "80e13549b47a4dfc": {
+  "src": "Coverage",
+  "t": "Cobertura",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "80ecc62c9c593645": {
   "src": "{0} product labels",
@@ -1349,6 +1685,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "847c3565d118f03a": {
+  "src": "PubChem InChIKey: the same molecule always has the same key",
+  "t": "InChIKey do PubChem: a mesma molécula sempre tem a mesma chave",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "8560ddf9b814a7a7": {
   "src": "Ingredients of {0}, a {1} supplement from {2}: {3} ingredients at {4} mL per serving…",
   "t": "Ingredientes de {0}, um suplemento {1} de {2}: {3} ingredientes a {4} mL por porção…",
@@ -1361,11 +1703,23 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "8572d38039335d55": {
+  "src": "Full dataset",
+  "t": "Conjunto de dados completo",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "86ca5a4be1003ebc": {
   "src": "{0} by {1} — Ingredients &amp; Supplement Facts | SuppDB",
   "t": "{0}, de {1} — Ingredientes e informação nutricional | SuppDB",
   "by": "claude-fable-5-1",
   "at": "2026-09-18"
+ },
+ "8756450b913781ef": {
+  "src": "Exact NIH DSLD label URL the record was extracted from",
+  "t": "URL exata do rótulo do NIH DSLD de onde o registro foi extraído",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "879da5ff4e87094a": {
   "src": "Ingredients of {0}, a {1} supplement from {2}: {3} ingredients at {4} {5} per serving.",
@@ -1384,6 +1738,18 @@
   "t": "<0>Download imediato</0> após o pagamento (a página de download continua válida para novos downloads) · pagamento único · fontes de domínio público.",
   "by": "claude-opus-5-5",
   "at": "2026-10-29"
+ },
+ "8893f9b8d9734d95": {
+  "src": "No. The PubChem CID, molecular formula, molecular weight, canonical SMILES and InChIKey are filled for about {0} of compounds, the ones PubChem resolves to a single molecule ({1} compounds in the full dataset). Botanicals and multi-component blends stay NULL rather than guessed. Rows that share an InChIKey are the same molecule under different label names, so you can group on it.",
+  "t": "Não. O CID do PubChem, a fórmula molecular, a massa molecular, o SMILES canônico e o InChIKey estão preenchidos para cerca de {0} dos compostos, os que o PubChem associa a uma única molécula ({1} compostos no conjunto de dados completo). Ingredientes botânicos e misturas de vários componentes ficam NULL em vez de serem adivinhados. Linhas que compartilham um InChIKey são a mesma molécula com nomes de rótulo diferentes, então você pode agrupar por ele.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "88b74b541ffccec4": {
+  "src": "NIH PubChem Compound ID; NULL for botanicals and multi-component blends",
+  "t": "ID de composto do NIH PubChem; NULL para ingredientes botânicos e misturas de vários componentes",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "88dfbfc29bf4b22e": {
   "src": "Get the dataset",
@@ -1475,6 +1841,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "8f581c4ce9024291": {
+  "src": "What SuppDB is",
+  "t": "O que é o SuppDB",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "9095d47959acc469": {
   "src": "Dosed listings",
   "t": "Registros com dose",
@@ -1499,6 +1871,30 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "9161ac4f21012155": {
+  "src": "A ZIP with the relational SQLite database (suppdb_master.sqlite), the six release tables (supplement_products, supplement_brands, active_compounds, compound_synonyms, product_compounds, data_sources) as CSV and as JSON, a starter notebook and the commercial license. The download link is sent by email within {0} hours of payment.",
+  "t": "Um ZIP com o banco de dados SQLite relacional (suppdb_master.sqlite), as seis tabelas da versão (supplement_products, supplement_brands, active_compounds, compound_synonyms, product_compounds, data_sources) em CSV e em JSON, um notebook inicial e a licença comercial. O link de download é enviado por e-mail em até {0} horas após o pagamento.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "920ff09d19903518": {
+  "src": "{0} real barcodes",
+  "t": "{0} códigos de barras reais",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "928418e02895235e": {
+  "src": "What do I receive with the {0} Full Snapshot?",
+  "t": "O que recebo com o Snapshot completo de {0}?",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "9290917cc1ca61fa": {
+  "src": "The paid snapshot comes with a commercial license for SuppDB's curated, normalized compilation. The free sample is licensed CC BY-NC {0}: free to use with attribution, for non-commercial purposes. The underlying facts come from NIH DSLD and NIH PubChem, which are U.S. Government public domain.",
+  "t": "O snapshot pago vem com uma licença comercial para a compilação curada e normalizada do SuppDB. A amostra gratuita tem licença CC BY-NC {0}: uso livre com atribuição, para fins não comerciais. Os fatos subjacentes vêm do NIH DSLD e do NIH PubChem, que são de domínio público do governo dos EUA.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "9297913eea881537": {
   "src": "Copy snippet",
   "t": "Copiar trecho",
@@ -1522,6 +1918,12 @@
   "t": "Posso obter PubChem CIDs e InChIKeys do NIH para cada ingrediente de suplemento?",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "97211a8888128314": {
+  "src": "What",
+  "t": "Item",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "97629611e54e8352": {
   "src": "SuppDB — Supplements &amp; Nootropics Dataset (NIH DSLD)",
@@ -1661,6 +2063,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "a36695534f9b830c": {
+  "src": "Dose per serving normalized to milligrams; zero inside a proprietary blend",
+  "t": "Dose por porção normalizada em miligramas; zero dentro de uma mistura proprietária",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "a3c686e711e4720f": {
   "src": "Category",
   "t": "Categoria",
@@ -1745,6 +2153,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "a8e636f56d68f610": {
+  "src": "Does every ingredient have PubChem chemistry?",
+  "t": "Todo ingrediente tem química do PubChem?",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "a92e8f5c249f90ac": {
   "src": "How often the dose is hidden",
   "t": "Com que frequência a dose é ocultada",
@@ -1798,6 +2212,12 @@
   "t": "Trabalho personalizado (subconjuntos, feeds recorrentes, mapeamento de esquema): a partir de {0} — <1>fale com a equipe</1>",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "ae81303bc88ce90e": {
+  "src": "supplement facts dataset",
+  "t": "conjunto de dados de suplementos",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "aea42889857117e4": {
   "src": "Ingredient directory — M — {0} ingredient monographs | SuppDB",
@@ -1973,6 +2393,12 @@
   "by": "claude-fable-5-1",
   "at": "2026-09-18"
  },
+ "c1bf7fc77ca70a04": {
+  "src": "Data scientists assembling machine-learning or RAG corpora over supplement labels.",
+  "t": "Cientistas de dados que montam corpora de aprendizado de máquina ou RAG sobre rótulos de suplementos.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "c22497394781792b": {
   "src": "{0} appears in {1} commercial supplement product across {2} brand in this SuppDB sample.",
   "t": "{0} aparece em {1} suplemento comercial de {2} marca nesta amostra do SuppDB.",
@@ -2008,6 +2434,12 @@
   "t": "{0} nutrientes com UL para adultos",
   "by": "claude-fable-5-1",
   "at": "2026-09-19"
+ },
+ "c5e9dc22304b4fd7": {
+  "src": "Supplements in numbers from {0} NIH DSLD labels: top ingredients, proprietary blends, doses vs RDA and upper limit, magnesium forms, caffeine.",
+  "t": "Suplementos em números a partir de {0} rótulos NIH DSLD: principais ingredientes, misturas proprietárias, doses versus IDR e limite superior, formas de magnésio, cafeína.",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "c605fa14d66f968a": {
   "src": "The page you're looking for doesn't exist or may have moved.",
@@ -2117,6 +2549,12 @@
   "by": "claude-fable-5-1",
   "at": "2026-09-19"
  },
+ "cf53762c849cb986": {
+  "src": "SuppDB is a structured dataset of real supplement and nootropic product labels built only from the public NIH Dietary Supplement Label Database (DSLD): {0} products from {1} brands and {2} active-ingredient records, each dose normalized to milligrams, proprietary blends flagged where the label hides the dose, NIH PubChem chemistry (CID, formula, SMILES, InChIKey) where a compound resolves to one molecule, and the DSLD label ID and URL on every record. Delivered as relational SQLite, CSV and JSON; a free {3}-product sample CSV is available.",
+  "t": "O SuppDB é um conjunto de dados estruturado de rótulos reais de suplementos e nootrópicos construído apenas a partir do banco de dados público NIH Dietary Supplement Label Database (DSLD): {0} produtos de {1} marcas e {2} registros de ingredientes ativos, cada dose normalizada em miligramas, misturas proprietárias sinalizadas quando o rótulo oculta a dose, química do NIH PubChem (CID, fórmula, SMILES, InChIKey) quando um composto corresponde a uma única molécula, e o ID e a URL do rótulo DSLD em todo registro. Entregue como SQLite relacional, CSV e JSON; há uma amostra gratuita em CSV com {3} produtos.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "cf743b3a0e3cec82": {
   "src": "{0} ({1}) Chemical &amp; Dosage Monograph — SuppDB",
   "t": "{0} ({1}) — monografia química e de dosagem — SuppDB",
@@ -2128,6 +2566,18 @@
   "t": "Suplementos reais · {0} marcas",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "d0a66bda83deda99": {
+  "src": "Supplement Statistics {0} — Ingredients &amp; Doses | SuppDB",
+  "t": "Estatísticas de suplementos {0} — Ingredientes e doses | SuppDB",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "d0e84de1d4ecff99": {
+  "src": "Developers of AI health assistants and supplement recommendation apps that need structured dose and chemistry data.",
+  "t": "Desenvolvedores de assistentes de saúde com IA e apps de recomendação de suplementos que precisam de dados estruturados de dose e química.",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "d1c074f58b16dde5": {
   "src": "ergogenic",
@@ -2153,6 +2603,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "d50dd5871bfd5a08": {
+  "src": "Can I try the data before buying?",
+  "t": "Posso testar os dados antes de comprar?",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "d556292d846a1999": {
   "src": "<0>{1}</0> of labels list at least one {2} ingredient, {3} a {4} and {5} a {6}. Probiotic bacteria appear on {7} of labels.",
   "t": "<0>{1}</0> dos rótulos listam pelo menos um ingrediente {2}, {3} um {4} e {5} um {6}. Bactérias probióticas aparecem em {7} dos rótulos.",
@@ -2164,6 +2620,18 @@
   "t": "Ingredientes de {0}, um suplemento {1} de {2}: {3} ingredientes a {4} {5} por porção. Informação nutricional normalizada com referências cruzadas do NIH…",
   "by": "claude-fable-5-1",
   "at": "2026-09-18"
+ },
+ "d66144a16bd01dbf": {
+  "src": "SuppDB product identifier, stable within a snapshot",
+  "t": "Identificador de produto do SuppDB, estável dentro de um snapshot",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "d790e0f1976088ed": {
+  "src": "proprietary blends",
+  "t": "misturas proprietárias",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "d79da395b5d7a09c": {
   "src": "Abstract",
@@ -2423,17 +2891,35 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "e8b685271238adf1": {
+  "src": "Fields",
+  "t": "Campos",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "e8f8b0b21a0d4cf5": {
   "src": "<0>{1} supplement × drug / supplement interactions</0> — a hand-verified core plus entries auto-extracted from FDA drug labels and NIH ODS fact sheets, each evidence-graded with its source snippet so you can filter to the vetted set (NIH ODS, DailyMed, MedlinePlus).",
   "t": "<0>{1} interações suplemento × medicamento / suplemento</0> — um núcleo verificado manualmente mais entradas extraídas automaticamente de bulas da FDA e de fichas informativas do NIH ODS, cada uma com grau de evidência e o trecho da fonte, para que você possa filtrar o conjunto revisado (NIH ODS, DailyMed, MedlinePlus).",
   "by": "claude-opus-5-5",
   "at": "2026-09-29"
  },
+ "e937ba86156c0df3": {
+  "src": "The catalog is rebuilt from NIH DSLD on the fifth day of every month. Each run adds newly discovered labels, rebuilds the whole dataset and replaces the download, so buyers always receive the newest monthly build. A run that cannot fetch every listed label fails instead of shipping a short snapshot.",
+  "t": "O catálogo é reconstruído a partir do NIH DSLD no quinto dia de cada mês. Cada execução acrescenta rótulos recém-descobertos, reconstrói todo o conjunto de dados e substitui o download, para que os compradores sempre recebam a versão mensal mais recente. Uma execução que não consegue obter todos os rótulos listados falha em vez de entregar um snapshot incompleto.",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "e976693a48c6bbb0": {
   "src": "<0>{1} supplement × drug / supplement interactions</0> — a hand-verified core plus label-cited entries auto-extracted from FDA drug labels, each evidence-graded with its source snippet so you can filter to the vetted set (NIH ODS, DailyMed, MedlinePlus).",
   "t": "<0>{1} interações suplemento × medicamento / suplemento</0> — um núcleo verificado manualmente mais entradas extraídas automaticamente de bulas da FDA, cada uma com grau de evidência e o trecho da fonte, para que você possa filtrar o conjunto revisado (NIH ODS, DailyMed, MedlinePlus).",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "e99a5046ffae3e6d": {
+  "src": "SuppDB dataset FAQ",
+  "t": "Perguntas frequentes sobre o conjunto de dados SuppDB",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "e9d46f5bcaff1082": {
   "src": "{0} is a {1} supplement from {2} at {3} {4} per serving, led by {5} at {6} mg. Normalized supplement facts for all {7} ingredients…",
@@ -2471,6 +2957,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "ecb252044b5ea0f6": {
+  "src": "string",
+  "t": "texto",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "ecd05348c2a55557": {
   "src": "Brands",
   "t": "Marcas",
@@ -2482,6 +2974,24 @@
   "t": "{0}, de DC — Ingredientes e informação nutricional",
   "by": "claude-fable-5-1",
   "at": "2026-09-18"
+ },
+ "ee3dbc60d72626e5": {
+  "src": "NIH DRI recommended daily intake in mg; NULL where none is established",
+  "t": "Ingestão diária recomendada das DRI do NIH em mg; NULL quando não há nenhuma estabelecida",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "ee458a52a76d4912": {
+  "src": "dietary supplement labels",
+  "t": "rótulos de suplementos alimentares",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
+ "ee76a808f521d7ae": {
+  "src": "NIH DSLD label identifier (provenance)",
+  "t": "Identificador do rótulo do NIH DSLD (procedência)",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "ee794fb9fcf3d444": {
   "src": "SuppDB Supplements &amp; Nootropics Dataset — Full Snapshot",
@@ -2518,6 +3028,12 @@
   "t": "Diretório de ingredientes: A",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "ef7f74fd719aa603": {
+  "src": "Servings per container, where the label states it",
+  "t": "Porções por embalagem, quando o rótulo informa",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "f09b7db52892fff3": {
   "src": "Canonical SMILES",
@@ -2590,6 +3106,12 @@
   "t": "— aparece junto em {0} produtos",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "f4a58b0a253b001f": {
+  "src": "Supplement facts dataset: {0} NIH DSLD labels with doses in mg and PubChem chemistry, plus a Safety layer of {1} drug interactions. Free sample.",
+  "t": "Dados de suplementos: {0} rótulos NIH DSLD com doses em mg e química do PubChem, mais uma camada de segurança de {1} interações. Amostra gratuita.",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "f507d3c6a15c6971": {
   "src": "Product directory: P",
@@ -2681,6 +3203,12 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "fa9029d1eed59bac": {
+  "src": "{0} of rows",
+  "t": "{0} das linhas",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "fa9d67ec196182f5": {
   "src": "botanical",
   "t": "botânico",
@@ -2711,11 +3239,23 @@
   "by": "claude-opus-5",
   "at": "2026-09-17"
  },
+ "fdb26c8eb143a684": {
+  "src": "What is SuppDB?",
+  "t": "O que é o SuppDB?",
+  "by": "claude",
+  "at": "2026-11-28"
+ },
  "fe0a091fdbfb3e9c": {
   "src": "Products",
   "t": "Produtos",
   "by": "claude-fable-5-1",
   "at": "2026-09-19"
+ },
+ "fe3786ee22840614": {
+  "src": "Row counts",
+  "t": "Contagens de linhas",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "fe5165e6cc602b52": {
   "src": "{0} of {1} ingredient carry an exact per-serving dose, together totalling {2} mg.",
@@ -2728,6 +3268,12 @@
   "t": "Índice de produtos",
   "by": "claude-opus-5",
   "at": "2026-09-17"
+ },
+ "fe757db5acd51ca3": {
+  "src": "Can I use SuppDB commercially?",
+  "t": "Posso usar o SuppDB comercialmente?",
+  "by": "claude",
+  "at": "2026-11-28"
  },
  "ffa06583db52c9bb": {
   "src": "← All product labels",

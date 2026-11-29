@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>SuppDB — Dataset de suplementos y nootrópicos (NIH DSLD)</title>
-<meta content="18.000+ suplementos normalizados a mg con química de NIH PubChem, más una capa de seguridad: 8.300+ interacciones con fármacos, límites superiores y contraindicaciones." name="description"/>
+<meta content="Datos de suplementos: 18.000+ etiquetas NIH DSLD con dosis en mg y química de PubChem, más una capa de seguridad de 8.300+ interacciones. Muestra gratuita." name="description"/>
 <meta content="index, follow" name="robots"/>
 <meta content="2VE0Ll5xPaIkGjSTkvTenDhcKRLJGPFgVqekvGOIw-4" name="google-site-verification"/>
 <link href="https://suppdb.dataengineered.io/es/" rel="canonical"/>
@@ -24,6 +24,7 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="pt_BR">
 <script src="/i18n/i18n.js?v=5" defer></script>
+<script src="/i18n/attribution.js?v=1" defer></script>
 <!-- /i18n:alternates -->
 <link href="/favicon.ico" rel="icon" type="image/x-icon"/>
 <link href="/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
@@ -214,41 +215,162 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "SuppDB: dataset de suplementos y nootrópicos",
-  "description": "Dataset normalizado de información de suplementos con 18.000+ productos reales de 2.000+ marcas, con conversiones exactas de dosis a mg, indicadores booleanos de mezcla patentada y enriquecimiento químico de NIH PubChem.",
+  "description": "SuppDB es un conjunto de datos estructurado de etiquetas reales de suplementos y nootrópicos construido solo a partir de la base de datos pública de etiquetas de suplementos dietéticos de los NIH (DSLD): 18.000+ productos de 2.000+ marcas y 115.000+ registros de ingredientes activos, cada dosis normalizada a miligramos, mezclas patentadas marcadas cuando la etiqueta oculta la dosis, química de NIH PubChem (CID, fórmula, SMILES, InChIKey) cuando un compuesto se resuelve en una sola molécula, y el ID y la URL de la etiqueta DSLD en cada registro. Se entrega como SQLite relacional, CSV y JSON; hay disponible una muestra gratuita en CSV de 300 productos.",
   "url": "https://suppdb.dataengineered.io/es/",
-  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
-  "isAccessibleForFree": true,
-  "keywords": [
-    "base de datos de suplementos",
-    "dataset de nootrópicos",
-    "NIH DSLD",
-    "información del suplemento",
-    "química de PubChem",
-    "normalización de dosis a mg"
+  "sameAs": [
+    "https://www.kaggle.com/datasets/dataengineered/suppdb-supplements-sample",
+    "https://huggingface.co/datasets/Ichlibitiche/suppdb-supplements-sample",
+    "https://suppdb.dataengineered.io/"
   ],
   "creator": {
     "@type": "Organization",
-    "name": "SuppDB",
-    "url": "https://suppdb.dataengineered.io/es/"
+    "name": "DataEngineered",
+    "url": "https://dataengineered.io"
   },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DataEngineered",
+    "url": "https://dataengineered.io"
+  },
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "dateModified": "2026-09-18",
+  "keywords": [
+    "base de datos de suplementos",
+    "conjunto de datos de composición de suplementos",
+    "dataset de nootrópicos",
+    "NIH DSLD",
+    "etiquetas de suplementos dietéticos",
+    "química de PubChem",
+    "normalización de dosis a mg",
+    "mezclas patentadas",
+    "interacciones entre suplementos y fármacos"
+  ],
+  "isAccessibleForFree": false,
   "variableMeasured": [
-    "amount_per_serving_mg",
-    "is_proprietary_blend",
-    "pubchem_cid",
-    "canonical_smiles",
-    "inchikey",
-    "dsld_label_id",
-    "serving_size_count"
+    {
+      "@type": "PropertyValue",
+      "name": "product_id",
+      "description": "Identificador de producto de SuppDB, estable dentro de un snapshot"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "brand",
+      "description": "Marca o fabricante tal como figura impreso en la etiqueta"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "product_name",
+      "description": "Nombre del producto tal como figura en la etiqueta NIH DSLD"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "upc_barcode",
+      "description": "Código de barras UPC o GTIN; un marcador DSLD cuando la etiqueta no imprime ninguno"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "form_type",
+      "description": "Forma física, por ejemplo Capsule, Tablet, Powder, Softgel o Liquid"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "serving_size_count",
+      "description": "Unidades por porción, por ejemplo dos cápsulas"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "servings_per_container",
+      "description": "Porciones por envase, cuando la etiqueta lo indica"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "ingredient",
+      "description": "Nombre canónico del ingrediente (el grupo de ingredientes de DSLD), por ejemplo Magnesium"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "ingredient_form",
+      "description": "Forma específica tal como figura en la etiqueta, por ejemplo Magnesium Bisglycinate"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "ingredient_category",
+      "description": "Categoría DSLD, por ejemplo mineral, vitamin, botanical o amino acid"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "amount_per_serving_mg",
+      "description": "Dosis por porción normalizada a miligramos; cero dentro de una mezcla patentada"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "is_proprietary_blend",
+      "description": "Se marca cuando la etiqueta oculta la dosis del ingrediente dentro de una mezcla"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "recommended_daily_mg",
+      "description": "Ingesta diaria recomendada de las DRI de los NIH en mg; NULL donde no hay ninguna establecida"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "upper_safety_limit_mg",
+      "description": "Nivel máximo de ingesta tolerable de las DRI de los NIH en mg; NULL donde no hay ninguno establecido"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "pubchem_cid",
+      "description": "ID de compuesto de NIH PubChem; NULL para ingredientes botánicos y mezclas de varios componentes"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "inchikey",
+      "description": "InChIKey de PubChem: la misma molécula siempre tiene la misma clave"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "dsld_label_id",
+      "description": "Identificador de la etiqueta NIH DSLD (procedencia)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "source_url",
+      "description": "URL exacta de la etiqueta NIH DSLD de la que se extrajo el registro"
+    }
   ],
   "distribution": [
     {
       "@type": "DataDownload",
+      "name": "Muestra gratuita de SuppDB (300 productos)",
       "encodingFormat": "text/csv",
       "contentUrl": "https://suppdb.dataengineered.io/samples/suppdb_sample.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Muestra gratuita de interacciones de SuppDB",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://suppdb.dataengineered.io/samples/interactions_sample.csv"
     }
   ],
-  "inLanguage": "es",
-  "sameAs": "https://suppdb.dataengineered.io/"
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Solo catálogo — Snapshot completo",
+      "price": "49.00",
+      "priceCurrency": "USD",
+      "url": "https://buy.stripe.com/9B69AU5t63QOfUfeqQ38406?client_reference_id=suppdb_es_home",
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "Capa de seguridad e interacciones",
+      "price": "199.00",
+      "priceCurrency": "USD",
+      "url": "https://buy.stripe.com/4gM9AU5t61IGdM7fuU3840l?client_reference_id=suppdb_es_home",
+      "availability": "https://schema.org/InStock"
+    }
+  ],
+  "inLanguage": "es"
 }
 </script>
 <script type="application/ld+json">
@@ -258,34 +380,66 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "¿Cómo se tratan las mezclas patentadas en el dataset de SuppDB?",
+      "name": "¿Qué es SuppDB?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cada registro de ingrediente incluye un indicador booleano explícito (`is_proprietary_blend`). Cuando un producto declara una mezcla patentada, se registra la masa total de la mezcla y los ingredientes que la componen se vinculan bajo la jerarquía común de la mezcla, sin inventar dosis individuales no verificadas."
+        "text": "SuppDB es un conjunto de datos estructurado de etiquetas reales de suplementos y nootrópicos, construido solo a partir de la base de datos pública de etiquetas de suplementos dietéticos de los NIH (DSLD). El snapshot completo abarca 18.000+ productos de 2.000+ marcas y 115.000+ registros de ingredientes activos. Cada dosis está normalizada a miligramos y cada registro lleva el ID y la URL de la etiqueta DSLD de la que procede."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Puedo obtener los CID de NIH PubChem y los InChIKey de cada ingrediente de suplemento?",
+      "name": "¿Cómo se tratan las mezclas patentadas?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "¡Sí! Cotejamos cada compuesto botánico y químico activo normalizado con NIH PubChem y enriquecemos los registros con CID exactos de PubChem, pesos moleculares, SMILES canónicos e InChIKey únicos."
+        "text": "Cuando una etiqueta oculta la dosis de un ingrediente dentro de una mezcla patentada, el ingrediente se conserva y se marca con is_proprietary_blend = 1, y su amount_per_serving_mg es 0. SuppDB nunca estima la dosis oculta, así que puedes contar o filtrar los ingredientes con dosis oculta en lugar de perderlos."
       }
     },
     {
       "@type": "Question",
-      "name": "¿En qué formato se entrega el dataset cuando compro el snapshot?",
+      "name": "¿Tiene cada ingrediente química de PubChem?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "El snapshot completo del dataset ($49) se entrega por correo electrónico en un plazo de 24 h como una base de datos SQLite relacional y limpia (`suppdb.sqlite`), junto con tablas CSV normalizadas (`products.csv`, `ingredients.csv` y `brands.csv`) y volcados JSON."
+        "text": "No. El CID de PubChem, la fórmula molecular, el peso molecular, el SMILES canónico y el InChIKey están rellenados para cerca del 25% de los compuestos, los que PubChem resuelve como una sola molécula (4.000+ compuestos en el conjunto de datos completo). Los ingredientes botánicos y las mezclas de varios componentes quedan en NULL en lugar de suponerse. Las filas que comparten un InChIKey son la misma molécula con distintos nombres de etiqueta, así que puedes agrupar por él."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Puedo descargar una muestra gratuita antes de licenciar el dataset completo de 18.000+ productos?",
+      "name": "¿Qué recibo con el Snapshot completo de $49?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Por supuesto. Puedes descargar nuestra muestra abierta verificada de 2.250+ filas en CSV (`samples/suppdb_sample.csv`) directamente desde nuestra página principal o desde el repositorio de GitHub, bajo una licencia Creative Commons."
+        "text": "Un ZIP con la base de datos SQLite relacional (suppdb_master.sqlite), las seis tablas de la versión (supplement_products, supplement_brands, active_compounds, compound_synonyms, product_compounds, data_sources) en CSV y en JSON, un notebook de inicio y la licencia comercial. El enlace de descarga se envía por correo electrónico en un plazo de 24 horas tras el pago."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué añade la capa de seguridad e interacciones de $199?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "8.300+ interacciones suplemento × fármaco y suplemento × suplemento, cada una con gravedad, efecto y una fuente de dominio público citada; el porcentaje del nivel máximo de ingesta tolerable por producto, con indicadores de exceso (1.300+ productos superan un límite); contraindicaciones por condición; e indicadores antidopaje de la AMA. Se entrega como SQLite relacional, CSV y JSON y es una descarga inmediata tras el pago. Son datos de referencia, no consejo médico."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Con qué frecuencia se actualizan los datos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El catálogo se reconstruye a partir de NIH DSLD el quinto día de cada mes, y los compradores reciben siempre la compilación mensual más reciente. La última edición con recuentos publicados es la 2026.09, publicada el 2026-09-18; la muestra gratuita procede de la edición 2026.07."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo probar los datos antes de comprar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. La muestra gratuita (samples/suppdb_sample.csv) contiene 2.249 registros de ingredientes de 300 productos y 218 marcas, con las columnas de la tabla de campos anterior, y samples/interactions_sample.csv añade 30 interacciones de ejemplo. La muestra tiene licencia CC BY-NC 4.0 y también está publicada en Kaggle y Hugging Face."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo usar SuppDB con fines comerciales?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El snapshot de pago incluye una licencia comercial para la compilación curada y normalizada de SuppDB. La muestra gratuita tiene licencia CC BY-NC 4.0: uso libre con atribución y con fines no comerciales. Los datos de base proceden de NIH DSLD y NIH PubChem, que son de dominio público del Gobierno de EE. UU."
       }
     }
   ],
@@ -505,6 +659,15 @@
     }
     .search-input:focus { outline: none; border-color: var(--accent); }
 
+    .home-prose { max-width: 900px; }
+    .home-prose p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px; max-width: 78ch; }
+    .home-prose .feature-list { margin-bottom: 8px; }
+    .home-prose .feature-list li { align-items: baseline; }
+    .home-prose code { color: var(--text-ink); font-size: 0.8rem; }
+    .home-h2 { font-size: 1.6rem; margin: 36px 0 14px; }
+    .home-prose .section-header + .home-h2 { margin-top: 0; }
+    .home-link { color: var(--accent); text-decoration: underline; }
+
     footer { border-top: 1px solid var(--rule-color); padding: 48px 32px; font-size: 0.75rem; opacity: 0.6; }
 
     /* phones: let the header, nav and pricing header wrap instead of widening the page */
@@ -608,7 +771,7 @@
 <div class="hero-abstract">
 <span class="abstract-label">Resumen</span>
 <p class="abstract-text">
-              SuppDB presenta en primer plano su capa de seguridad e interacciones — 8.300+ interacciones suplemento × fármaco, porcentaje del nivel máximo de ingesta tolerable por producto, contraindicaciones por condición e indicadores de la AMA — sobre un catálogo estructurado de 18.000+ productos reales de suplementos y nootrópicos de 2.000+ marcas, construido exclusivamente a partir de la base de datos pública de etiquetas de suplementos dietéticos de los NIH (DSLD). Cada ingrediente activo se normaliza a miligramos, las mezclas patentadas se marcan cuando la dosis está oculta y cada compuesto se enriquece con química de NIH PubChem — con una URL de la etiqueta de origen en cada registro para que cualquier dato pueda verificarse de nuevo. Una <strong>capa de seguridad</strong> independiente se basa en las dosis normalizadas: 8.300+ interacciones suplemento–fármaco, porcentaje del nivel máximo de ingesta tolerable por producto, contraindicaciones por condición e indicadores antidopaje de la AMA — cada interacción citada con su fuente de dominio público.
+              SuppDB presenta en primer plano su capa de seguridad e interacciones — 8.300+ interacciones suplemento × fármaco, porcentaje del nivel máximo de ingesta tolerable por producto, contraindicaciones por condición e indicadores de la AMA — sobre un catálogo estructurado de 18.000+ productos reales de suplementos y nootrópicos de 2.000+ marcas, construido exclusivamente a partir de la base de datos pública de etiquetas de suplementos dietéticos de los NIH (DSLD). Cada ingrediente activo se normaliza a miligramos, las mezclas patentadas se marcan cuando la dosis está oculta y cada compuesto se enriquece con química de NIH PubChem — con una URL de la etiqueta de origen en cada registro para que cualquier dato pueda verificarse de nuevo. Cada interacción de la <strong>capa de seguridad</strong> se cita con su fuente de dominio público.
             </p>
 </div>
 <div class="cta-group">
@@ -618,7 +781,7 @@
 </a>
 <a class="btn btn-outline" href="#explorer">
 <span>↓ Sample Explorer</span>
-<span>115.000+ filas</span>
+<span>Muestra gratuita</span>
 </a>
 </div>
 <p style="margin-top: 16px; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.55;">
@@ -674,11 +837,203 @@
 </div>
 </div>
 </section>
+<section class="section" id="dataset">
+<div class="container home-prose">
+<div class="section-header">
+<span class="section-diamond"></span>
+<span>§ 02 · El conjunto de datos · Para quién es · Recuentos de filas</span>
+<div class="section-line"></div>
+</div>
+<h2 class="font-display home-h2">Qué es SuppDB</h2>
+<p>
+        SuppDB convierte la NIH Dietary Supplement Label Database (DSLD), la base de datos pública de etiquetas de suplementos de los Institutos Nacionales de Salud de EE. UU., en tablas que puedes consultar. Cada registro es un ingrediente activo de una etiqueta de producto: la marca y el nombre del producto tal como aparecen impresos, la forma física y el tamaño de la porción, el ingrediente como grupo de ingredientes de DSLD y como forma específica de la etiqueta, su categoría y su dosis por porción convertida a miligramos.
+      </p>
+<p>
+        Las unidades se convierten según la sustancia: mcg y g se escalan, y las UI se convierten con el factor de ese nutriente (vitamina D: 1.000 UI equivalen a 0.025 mg), no con un único factor fijo. Los ingredientes cuya dosis la etiqueta oculta dentro de una mezcla patentada se conservan y se marcan; nunca se descartan ni se estiman.
+      </p>
+<p>
+        La química procede de NIH PubChem (CID, fórmula y peso moleculares, SMILES canónico, InChIKey) y las ingestas de referencia, de las Dietary Reference Intakes de los NIH. Ambas se rellenan solo donde existe un valor oficial y quedan en NULL en caso contrario. Cada registro conserva su ID de etiqueta DSLD y la URL de la página de la etiqueta de la que procede, así que cualquier valor puede comprobarse con la etiqueta original.
+      </p>
+<p>
+        SuppDB es un conjunto de datos de información de etiqueta y química. Las etiquetas de DSLD no indican precio de venta, así que no hay columna de precio. Las dosis son las que declara la etiqueta, no recomendaciones, y nada de esto es consejo médico.
+      </p>
+<h2 class="font-display home-h2">Para quién es</h2>
+<p>Equipos que necesitan datos de etiquetas de suplementos en tablas estructuradas y trazables:</p>
+<ul class="feature-list">
+<li>Desarrolladores de asistentes de salud con IA y apps de recomendación de suplementos que necesitan datos estructurados de dosis y química.</li>
+<li>Apps de farmacia, telesalud y seguimiento de suplementos que comprueban interacciones con fármacos y límites máximos (con la capa de seguridad).</li>
+<li>Creadores de herramientas para comparar ingredientes y dosis, incluida la transparencia de las mezclas patentadas.</li>
+<li>Científicos de datos que reúnen corpus de aprendizaje automático o RAG sobre etiquetas de suplementos.</li>
+<li>Analistas que investigan formulaciones, mercados y surtidos por marcas y categorías de ingredientes.</li>
+<li>Ingenieros de datos que buscan tablas relacionales de productos, marcas, compuestos, sinónimos y fuentes con procedencia a nivel de etiqueta.</li>
+</ul>
+<h2 class="font-display home-h2">Recuentos de filas</h2>
+<p>Los recuentos del conjunto de datos completo son mínimos; los de la muestra gratuita son exactos.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Concepto</th><th>Conjunto de datos completo</th><th>Muestra gratuita</th></tr>
+</thead>
+<tbody>
+<tr><td>Productos de suplementos</td><td>18.000+</td><td>300</td></tr>
+<tr><td>Marcas</td><td>2.000+</td><td>218</td></tr>
+<tr><td>Registros de ingredientes activos</td><td>115.000+</td><td>2.249</td></tr>
+<tr><td>Indicadores de mezcla patentada</td><td>40.000+</td><td>883</td></tr>
+<tr><td>Compuestos con química de PubChem</td><td>4.000+</td><td>50% de las filas</td></tr>
+<tr><td>Interacciones (capa de seguridad)</td><td>8.300+</td><td>30 ejemplos</td></tr>
+<tr><td>Productos por encima de un límite máximo (capa de seguridad)</td><td>1.300+</td><td>26</td></tr>
+<tr><td>Formatos</td><td>SQLite · CSV · JSON</td><td>CSV</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top: 16px;">
+        La edición 2026.09 contiene 18.000+ productos de 2.200+ marcas, 144.000+ registros de ingredientes activos y 17.000+ compuestos distintos. Descargas de la muestra gratuita: <a class="home-link" href="/samples/suppdb_sample.csv">suppdb_sample.csv</a> (2.249 registros de ingredientes de 300 productos) e <a class="home-link" href="/samples/interactions_sample.csv">interactions_sample.csv</a> (30 interacciones de ejemplo). La misma muestra está en <a class="home-link" href="https://www.kaggle.com/datasets/dataengineered/suppdb-supplements-sample" rel="noopener" target="_blank">Kaggle</a> y <a class="home-link" href="https://huggingface.co/datasets/Ichlibitiche/suppdb-supplements-sample" rel="noopener" target="_blank">Hugging Face</a>.
+      </p>
+</div>
+</section>
+<section class="section section-alt" id="fields">
+<div class="container home-prose">
+<div class="section-header">
+<span class="section-diamond"></span>
+<span>§ 03 · Campos · Actualizaciones</span>
+<div class="section-line"></div>
+</div>
+<h2 class="font-display home-h2">Campos</h2>
+<p>La muestra gratuita es una tabla plana con una fila por ingrediente activo. Estas son sus columnas principales; la cobertura es la proporción del conjunto de datos completo que tiene un valor.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Columna</th><th>Tipo</th><th>Qué contiene</th><th>Cobertura</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><code>product_id</code></td>
+<td>entero</td>
+<td>Identificador de producto de SuppDB, estable dentro de un snapshot</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>brand</code></td>
+<td>texto</td>
+<td>Marca o fabricante tal como figura impreso en la etiqueta</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>product_name</code></td>
+<td>texto</td>
+<td>Nombre del producto tal como figura en la etiqueta NIH DSLD</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>upc_barcode</code></td>
+<td>texto</td>
+<td>Código de barras UPC o GTIN; un marcador DSLD cuando la etiqueta no imprime ninguno</td>
+<td>86% códigos de barras reales</td>
+</tr>
+<tr>
+<td><code>form_type</code></td>
+<td>texto</td>
+<td>Forma física, por ejemplo Capsule, Tablet, Powder, Softgel o Liquid</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>serving_size_count</code></td>
+<td>número</td>
+<td>Unidades por porción, por ejemplo dos cápsulas</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>servings_per_container</code></td>
+<td>entero</td>
+<td>Porciones por envase, cuando la etiqueta lo indica</td>
+<td>85%</td>
+</tr>
+<tr>
+<td><code>ingredient</code></td>
+<td>texto</td>
+<td>Nombre canónico del ingrediente (el grupo de ingredientes de DSLD), por ejemplo Magnesium</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>ingredient_form</code></td>
+<td>texto</td>
+<td>Forma específica tal como figura en la etiqueta, por ejemplo Magnesium Bisglycinate</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>ingredient_category</code></td>
+<td>texto</td>
+<td>Categoría DSLD, por ejemplo mineral, vitamin, botanical o amino acid</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>amount_per_serving_mg</code></td>
+<td>número</td>
+<td>Dosis por porción normalizada a miligramos; cero dentro de una mezcla patentada</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>is_proprietary_blend</code></td>
+<td>0 / 1</td>
+<td>Se marca cuando la etiqueta oculta la dosis del ingrediente dentro de una mezcla</td>
+<td>100% (37% marcados)</td>
+</tr>
+<tr>
+<td><code>recommended_daily_mg</code></td>
+<td>número</td>
+<td>Ingesta diaria recomendada de las DRI de los NIH en mg; NULL donde no hay ninguna establecida</td>
+<td>~9%</td>
+</tr>
+<tr>
+<td><code>upper_safety_limit_mg</code></td>
+<td>número</td>
+<td>Nivel máximo de ingesta tolerable de las DRI de los NIH en mg; NULL donde no hay ninguno establecido</td>
+<td>~7%</td>
+</tr>
+<tr>
+<td><code>pubchem_cid</code></td>
+<td>entero</td>
+<td>ID de compuesto de NIH PubChem; NULL para ingredientes botánicos y mezclas de varios componentes</td>
+<td>~25%</td>
+</tr>
+<tr>
+<td><code>inchikey</code></td>
+<td>texto</td>
+<td>InChIKey de PubChem: la misma molécula siempre tiene la misma clave</td>
+<td>~25%</td>
+</tr>
+<tr>
+<td><code>dsld_label_id</code></td>
+<td>texto</td>
+<td>Identificador de la etiqueta NIH DSLD (procedencia)</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>source_url</code></td>
+<td>texto</td>
+<td>URL exacta de la etiqueta NIH DSLD de la que se extrajo el registro</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top: 16px;">
+        La muestra también incluye <code>serving_size_unit</code>, <code>molecular_formula</code>, <code>molecular_weight</code>, <code>canonical_smiles</code> y <code>dataset_version</code>, además de tres columnas de avance de la capa de seguridad por producto: <code>product_max_pct_ul</code>, <code>product_over_ul_flag</code> y <code>product_interaction_count</code>. El snapshot completo reparte los mismos datos en seis tablas relacionales (<code>supplement_products</code>, <code>supplement_brands</code>, <code>active_compounds</code>, <code>product_compounds</code>, <code>compound_synonyms</code>, <code>data_sources</code>) en SQLite, CSV y JSON. Cada columna se describe en el <a class="home-link" href="/DATA_DICTIONARY.md">diccionario de datos</a>.
+      </p>
+<h2 class="font-display home-h2">Actualizaciones y ediciones</h2>
+<p>
+        El catálogo se reconstruye a partir de NIH DSLD el quinto día de cada mes. Cada ejecución añade las etiquetas recién descubiertas, reconstruye todo el conjunto de datos y sustituye la descarga, así que los compradores reciben siempre la compilación mensual más reciente. Una ejecución que no puede obtener todas las etiquetas de la lista falla en lugar de publicar un snapshot incompleto.
+      </p>
+<p>
+        Última edición con recuentos publicados: 2026.09, publicada el 2026-09-18. La muestra gratuita procede de la edición 2026.07. Los recuentos de esta página son mínimos y se actualizan a mano cuando una actualización los cambia, nunca de forma automática.
+      </p>
+</div>
+</section>
 <section class="section" id="explorer">
 <div class="container">
 <div class="section-header">
 <span class="section-diamond"></span>
-<span>§ 02 · Vista previa del explorador de ingredientes en vivo</span>
+<span>§ 04 · Vista previa del explorador de ingredientes en vivo</span>
 <div class="section-line"></div>
 <span>Snapshot de muestra gratuita</span>
 </div>
@@ -780,7 +1135,7 @@
       </p>
 <!-- BEGIN:hub-browse -->
 <p style="text-align: center; margin-top: 18px; font-size: 0.95rem;">
-        Explora todas las páginas: <a href="/es/ingredients/" style="color: var(--accent); text-decoration: underline; font-weight: 600;">514 monografías de ingredientes</a> · <a href="/es/products/" style="color: var(--accent); text-decoration: underline; font-weight: 600;">300 etiquetas de productos</a>
+        Explora todas las páginas: <a href="/es/ingredients/" style="color: var(--accent); text-decoration: underline; font-weight: 600;">513 monografías de ingredientes</a> · <a href="/es/products/" style="color: var(--accent); text-decoration: underline; font-weight: 600;">300 etiquetas de productos</a>
 </p>
 <!-- END:hub-browse -->
 </div>
@@ -789,7 +1144,7 @@
 <div class="container">
 <div class="section-header">
 <span class="section-diamond"></span>
-<span>§ 03 · Tres formas de obtener los datos</span>
+<span>§ 05 · Tres formas de obtener los datos</span>
 <div class="section-line"></div>
 <span>Seguridad · Catálogo · A medida</span>
 </div>
@@ -861,30 +1216,54 @@
 <span>§ FAQ · Preguntas frecuentes</span>
 <div class="section-line"></div>
 </div>
-<h3 class="font-display" style="font-size: 1.8rem; margin-bottom: 24px;">FAQ técnica sobre el dataset de suplementos y nootrópicos</h3>
+<h2 class="font-display" style="font-size: 1.8rem; margin-bottom: 24px;">Preguntas frecuentes sobre el conjunto de datos SuppDB</h2>
 <div style="display: grid; grid-template-columns: 1fr; gap: 20px;">
 <div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
-<h4 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">¿Cómo se tratan las mezclas patentadas en el dataset de SuppDB?</h4>
+<h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">¿Qué es SuppDB?</h3>
 <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-            Cada registro de ingrediente incluye un indicador booleano explícito (<code style="color: var(--text-ink);">is_proprietary_blend</code>). Cuando un producto declara una mezcla patentada, se registra la masa total de la mezcla y los ingredientes que la componen se vinculan bajo la jerarquía común de la mezcla, sin inventar dosis individuales no verificadas.
+            SuppDB es un conjunto de datos estructurado de etiquetas reales de suplementos y nootrópicos, construido solo a partir de la base de datos pública de etiquetas de suplementos dietéticos de los NIH (DSLD). El snapshot completo abarca 18.000+ productos de 2.000+ marcas y 115.000+ registros de ingredientes activos. Cada dosis está normalizada a miligramos y cada registro lleva el ID y la URL de la etiqueta DSLD de la que procede.
           </p>
 </div>
 <div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
-<h4 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">¿Puedo obtener los CID de NIH PubChem y los InChIKey de cada ingrediente de suplemento?</h4>
+<h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">¿Cómo se tratan las mezclas patentadas?</h3>
 <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-            ¡Sí! Cotejamos cada compuesto botánico y químico activo normalizado con NIH PubChem y enriquecemos los registros con CID exactos de PubChem, pesos moleculares, SMILES canónicos e InChIKey únicos.
+            Cuando una etiqueta oculta la dosis de un ingrediente dentro de una mezcla patentada, el ingrediente se conserva y se marca con is_proprietary_blend = 1, y su amount_per_serving_mg es 0. SuppDB nunca estima la dosis oculta, así que puedes contar o filtrar los ingredientes con dosis oculta en lugar de perderlos.
           </p>
 </div>
 <div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
-<h4 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">¿En qué formato se entrega el dataset cuando compro el snapshot?</h4>
+<h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">¿Tiene cada ingrediente química de PubChem?</h3>
 <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-            El snapshot completo del dataset ($49) se entrega por correo electrónico en un plazo de 24 h como una base de datos SQLite relacional y limpia (<code style="color: var(--text-ink);">suppdb.sqlite</code>), junto con tablas CSV normalizadas (<code style="color: var(--text-ink);">products.csv</code>, <code style="color: var(--text-ink);">ingredients.csv</code> y <code style="color: var(--text-ink);">brands.csv</code>) y volcados JSON.
+            No. El CID de PubChem, la fórmula molecular, el peso molecular, el SMILES canónico y el InChIKey están rellenados para cerca del 25% de los compuestos, los que PubChem resuelve como una sola molécula (4.000+ compuestos en el conjunto de datos completo). Los ingredientes botánicos y las mezclas de varios componentes quedan en NULL en lugar de suponerse. Las filas que comparten un InChIKey son la misma molécula con distintos nombres de etiqueta, así que puedes agrupar por él.
           </p>
 </div>
 <div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
-<h4 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">¿Puedo descargar una muestra gratuita antes de licenciar el dataset completo de 18.000+ productos?</h4>
+<h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">¿Qué recibo con el Snapshot completo de $49?</h3>
 <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-            Por supuesto. Puedes descargar nuestra muestra abierta verificada de 2.250+ filas en CSV (<code style="color: var(--text-ink);">samples/suppdb_sample.csv</code>) directamente desde nuestra página principal o desde el repositorio de GitHub, bajo una licencia Creative Commons.
+            Un ZIP con la base de datos SQLite relacional (suppdb_master.sqlite), las seis tablas de la versión (supplement_products, supplement_brands, active_compounds, compound_synonyms, product_compounds, data_sources) en CSV y en JSON, un notebook de inicio y la licencia comercial. El enlace de descarga se envía por correo electrónico en un plazo de 24 horas tras el pago.
+          </p>
+</div>
+<div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
+<h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">¿Qué añade la capa de seguridad e interacciones de $199?</h3>
+<p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+            8.300+ interacciones suplemento × fármaco y suplemento × suplemento, cada una con gravedad, efecto y una fuente de dominio público citada; el porcentaje del nivel máximo de ingesta tolerable por producto, con indicadores de exceso (1.300+ productos superan un límite); contraindicaciones por condición; e indicadores antidopaje de la AMA. Se entrega como SQLite relacional, CSV y JSON y es una descarga inmediata tras el pago. Son datos de referencia, no consejo médico.
+          </p>
+</div>
+<div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
+<h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">¿Con qué frecuencia se actualizan los datos?</h3>
+<p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+            El catálogo se reconstruye a partir de NIH DSLD el quinto día de cada mes, y los compradores reciben siempre la compilación mensual más reciente. La última edición con recuentos publicados es la 2026.09, publicada el 2026-09-18; la muestra gratuita procede de la edición 2026.07.
+          </p>
+</div>
+<div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
+<h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">¿Puedo probar los datos antes de comprar?</h3>
+<p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+            Sí. La muestra gratuita (samples/suppdb_sample.csv) contiene 2.249 registros de ingredientes de 300 productos y 218 marcas, con las columnas de la tabla de campos anterior, y samples/interactions_sample.csv añade 30 interacciones de ejemplo. La muestra tiene licencia CC BY-NC 4.0 y también está publicada en Kaggle y Hugging Face.
+          </p>
+</div>
+<div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
+<h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">¿Puedo usar SuppDB con fines comerciales?</h3>
+<p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+            El snapshot de pago incluye una licencia comercial para la compilación curada y normalizada de SuppDB. La muestra gratuita tiene licencia CC BY-NC 4.0: uso libre con atribución y con fines no comerciales. Los datos de base proceden de NIH DSLD y NIH PubChem, que son de dominio público del Gobierno de EE. UU.
           </p>
 </div>
 </div>
@@ -894,10 +1273,10 @@
 <div class="container" style="max-width: 720px; text-align: center;">
 <div class="section-header" style="justify-content: center;">
 <span class="section-diamond"></span>
-<span>§ 04 · Soporte técnico y del dataset directo</span>
+<span>§ 06 · Soporte técnico y del dataset directo</span>
 <div class="section-line"></div>
 </div>
-<h3 class="font-display" style="font-size: 1.8rem;">¿Tienes preguntas o necesitas datos a medida?</h3>
+<h2 class="font-display" style="font-size: 1.8rem;">¿Tienes preguntas o necesitas datos a medida?</h2>
 <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
         Si necesitas formatos de esquema personalizados, acceso por API o facturación empresarial, contacta directamente con nuestro equipo en <code>suppdb@dataengineered.io</code>.
       </p>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SuppDB — Supplements &amp; Nootropics Dataset (NIH DSLD)</title>
-  <meta name="description" content="18,000+ supplement products normalized to mg with NIH PubChem chemistry, plus a Safety layer: 8,300+ drug interactions, upper-limit scores & contraindications." />
+  <meta name="description" content="Supplement facts dataset: 18,000+ NIH DSLD labels with doses in mg and PubChem chemistry, plus a Safety layer of 8,300+ drug interactions. Free sample." />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="2VE0Ll5xPaIkGjSTkvTenDhcKRLJGPFgVqekvGOIw-4" />
   <link rel="canonical" href="https://suppdb.dataengineered.io/" />
@@ -22,6 +22,7 @@
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:locale:alternate" content="pt_BR">
   <script src="/i18n/i18n.js?v=5" defer></script>
+  <script src="/i18n/attribution.js?v=1" defer></script>
   <!-- /i18n:alternates -->
   <link rel="icon" href="/favicon.ico" type="image/x-icon" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
@@ -116,37 +117,158 @@
     "@context": "https://schema.org",
     "@type": "Dataset",
     "name": "SuppDB Supplements & Nootropics Dataset",
-    "description": "Normalized supplement facts dataset containing 18,000+ real products from 2,000+ brands, with exact mg dosage conversions, proprietary blend boolean flags, and NIH PubChem chemical enrichment.",
-    "url": "https://suppdb.dataengineered.io",
-    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "isAccessibleForFree": true,
-    "keywords": [
-      "supplement database",
-      "nootropics dataset",
-      "NIH DSLD",
-      "supplement facts",
-      "PubChem chemistry",
-      "mg dosage normalization"
+    "description": "SuppDB is a structured dataset of real supplement and nootropic product labels built only from the public NIH Dietary Supplement Label Database (DSLD): 18,000+ products from 2,000+ brands and 115,000+ active-ingredient records, each dose normalized to milligrams, proprietary blends flagged where the label hides the dose, NIH PubChem chemistry (CID, formula, SMILES, InChIKey) where a compound resolves to one molecule, and the DSLD label ID and URL on every record. Delivered as relational SQLite, CSV and JSON; a free 300-product sample CSV is available.",
+    "url": "https://suppdb.dataengineered.io/",
+    "sameAs": [
+      "https://www.kaggle.com/datasets/dataengineered/suppdb-supplements-sample",
+      "https://huggingface.co/datasets/Ichlibitiche/suppdb-supplements-sample"
     ],
     "creator": {
       "@type": "Organization",
-      "name": "SuppDB",
-      "url": "https://suppdb.dataengineered.io"
+      "name": "DataEngineered",
+      "url": "https://dataengineered.io"
     },
+    "publisher": {
+      "@type": "Organization",
+      "name": "DataEngineered",
+      "url": "https://dataengineered.io"
+    },
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "dateModified": "2026-09-18",
+    "keywords": [
+      "supplement database",
+      "supplement facts dataset",
+      "nootropics dataset",
+      "NIH DSLD",
+      "dietary supplement labels",
+      "PubChem chemistry",
+      "mg dosage normalization",
+      "proprietary blends",
+      "supplement drug interactions"
+    ],
+    "isAccessibleForFree": false,
     "variableMeasured": [
-      "amount_per_serving_mg",
-      "is_proprietary_blend",
-      "pubchem_cid",
-      "canonical_smiles",
-      "inchikey",
-      "dsld_label_id",
-      "serving_size_count"
+      {
+        "@type": "PropertyValue",
+        "name": "product_id",
+        "description": "SuppDB product identifier, stable within a snapshot"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "brand",
+        "description": "Brand or manufacturer as printed on the label"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "product_name",
+        "description": "Product name as listed on the NIH DSLD label"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "upc_barcode",
+        "description": "UPC or GTIN barcode; a DSLD placeholder where the label prints none"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "form_type",
+        "description": "Physical form, such as Capsule, Tablet, Powder, Softgel or Liquid"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "serving_size_count",
+        "description": "Units per serving, such as two capsules"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "servings_per_container",
+        "description": "Servings per container, where the label states it"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "ingredient",
+        "description": "Canonical ingredient name (the DSLD ingredient group), such as Magnesium"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "ingredient_form",
+        "description": "Specific form as listed on the label, such as Magnesium Bisglycinate"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "ingredient_category",
+        "description": "DSLD category, such as mineral, vitamin, botanical or amino acid"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "amount_per_serving_mg",
+        "description": "Dose per serving normalized to milligrams; zero inside a proprietary blend"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "is_proprietary_blend",
+        "description": "Set when the label hides the ingredient's dose inside a blend"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "recommended_daily_mg",
+        "description": "NIH DRI recommended daily intake in mg; NULL where none is established"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "upper_safety_limit_mg",
+        "description": "NIH DRI tolerable upper intake level in mg; NULL where none is established"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "pubchem_cid",
+        "description": "NIH PubChem Compound ID; NULL for botanicals and multi-component blends"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "inchikey",
+        "description": "PubChem InChIKey: the same molecule always has the same key"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "dsld_label_id",
+        "description": "NIH DSLD label identifier (provenance)"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "source_url",
+        "description": "Exact NIH DSLD label URL the record was extracted from"
+      }
     ],
     "distribution": [
       {
         "@type": "DataDownload",
+        "name": "SuppDB free sample (300 products)",
         "encodingFormat": "text/csv",
         "contentUrl": "https://suppdb.dataengineered.io/samples/suppdb_sample.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "SuppDB free interactions sample",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://suppdb.dataengineered.io/samples/interactions_sample.csv"
+      }
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Catalog only — Full Snapshot",
+        "price": "49.00",
+        "priceCurrency": "USD",
+        "url": "https://buy.stripe.com/9B69AU5t63QOfUfeqQ38406?client_reference_id=suppdb_en_home",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Safety & Interaction Layer",
+        "price": "199.00",
+        "priceCurrency": "USD",
+        "url": "https://buy.stripe.com/4gM9AU5t61IGdM7fuU3840l?client_reference_id=suppdb_en_home",
+        "availability": "https://schema.org/InStock"
       }
     ]
   }
@@ -158,34 +280,66 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How are proprietary blends handled in the SuppDB dataset?",
+        "name": "What is SuppDB?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Every ingredient record features an explicit boolean flag (`is_proprietary_blend`). When a product lists a proprietary blend, the total blend mass is recorded, and constituent ingredients are linked under the shared blend hierarchy without fabricating unverified individual dosages."
+          "text": "SuppDB is a structured dataset of real supplement and nootropic product labels, built only from the public NIH Dietary Supplement Label Database (DSLD). The full snapshot covers 18,000+ products from 2,000+ brands and 115,000+ active-ingredient records. Every dose is normalized to milligrams, and every record carries the DSLD label ID and URL it came from."
         }
       },
       {
         "@type": "Question",
-        "name": "Can I get NIH PubChem CIDs and InChIKeys with every supplement ingredient?",
+        "name": "How are proprietary blends handled?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes! We cross-reference every normalized active botanical and chemical compound against NIH PubChem, enriching records with exact PubChem CIDs, molecular weights, canonical SMILES, and unique InChIKeys."
+          "text": "When a label hides an ingredient's dose inside a proprietary blend, the ingredient is kept and flagged with is_proprietary_blend = 1, and its amount_per_serving_mg is 0. SuppDB never estimates the hidden dose, so you can count or filter the hidden-dose ingredients instead of losing them."
         }
       },
       {
         "@type": "Question",
-        "name": "What format is the dataset delivered in when I purchase the snapshot?",
+        "name": "Does every ingredient have PubChem chemistry?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The full dataset snapshot ($49) is delivered by email within 24 h as a clean, relational SQLite database (`suppdb.sqlite`) alongside normalized CSV tables (`products.csv`, `ingredients.csv`, and `brands.csv`) and JSON dumps."
+          "text": "No. The PubChem CID, molecular formula, molecular weight, canonical SMILES and InChIKey are filled for about 25% of compounds, the ones PubChem resolves to a single molecule (4,000+ compounds in the full dataset). Botanicals and multi-component blends stay NULL rather than guessed. Rows that share an InChIKey are the same molecule under different label names, so you can group on it."
         }
       },
       {
         "@type": "Question",
-        "name": "Can I download a free sample before licensing the full 18,000+ product dataset?",
+        "name": "What do I receive with the $49 Full Snapshot?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Absolutely. You can download our verified 2,250+ row open sample CSV (`samples/suppdb_sample.csv`) directly from our landing page or GitHub repository under a Creative Commons license."
+          "text": "A ZIP with the relational SQLite database (suppdb_master.sqlite), the six release tables (supplement_products, supplement_brands, active_compounds, compound_synonyms, product_compounds, data_sources) as CSV and as JSON, a starter notebook and the commercial license. The download link is sent by email within 24 hours of payment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does the $199 Safety & Interaction Layer add?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "8,300+ supplement × drug and supplement × supplement interactions, each with severity, effect and a cited public-domain source; the per-product percentage of the tolerable upper limit with over-limit flags (1,300+ products exceed a limit); condition contraindications; and WADA doping flags. It comes as relational SQLite, CSV and JSON and is an instant download after payment. It is reference data, not medical advice."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often is the data updated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The catalog is rebuilt from NIH DSLD on the fifth day of every month, and buyers always receive the newest monthly build. The latest edition with published counts is 2026.09, released on 2026-09-18; the free sample is from edition 2026.07."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I try the data before buying?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The free sample (samples/suppdb_sample.csv) holds 2,249 ingredient records from 300 products and 218 brands, with the columns listed in the field table above, and samples/interactions_sample.csv adds 30 example interactions. The sample is licensed CC BY-NC 4.0 and is also published on Kaggle and Hugging Face."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use SuppDB commercially?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The paid snapshot comes with a commercial license for SuppDB's curated, normalized compilation. The free sample is licensed CC BY-NC 4.0: free to use with attribution, for non-commercial purposes. The underlying facts come from NIH DSLD and NIH PubChem, which are U.S. Government public domain."
         }
       }
     ]
@@ -370,6 +524,15 @@
     }
     .search-input:focus { outline: none; border-color: var(--accent); }
 
+    .home-prose { max-width: 900px; }
+    .home-prose p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px; max-width: 78ch; }
+    .home-prose .feature-list { margin-bottom: 8px; }
+    .home-prose .feature-list li { align-items: baseline; }
+    .home-prose code { color: var(--text-ink); font-size: 0.8rem; }
+    .home-h2 { font-size: 1.6rem; margin: 36px 0 14px; }
+    .home-prose .section-header + .home-h2 { margin-top: 0; }
+    .home-link { color: var(--accent); text-decoration: underline; }
+
     footer { border-top: 1px solid var(--rule-color); padding: 48px 32px; font-size: 0.75rem; opacity: 0.6; }
 
     /* phones: let the header, nav and pricing header wrap instead of widening the page */
@@ -479,7 +642,7 @@
           <div class="hero-abstract">
             <span class="abstract-label">Abstract</span>
             <p class="abstract-text">
-              SuppDB leads with its Safety &amp; Interaction Layer — 8,300+ supplement × drug interactions, per-product % of the tolerable upper limit, condition contraindications and WADA flags — on top of a structured catalog of 18,000+ real supplement &amp; nootropic products from 2,000+ brands, built exclusively from the public NIH Dietary Supplement Label Database (DSLD). Every active ingredient is normalized to milligrams, proprietary blends are flagged where the dose is hidden, and each compound is enriched with NIH PubChem chemistry — with a source label URL on every record so any fact can be re-verified. A separate <strong>Safety layer</strong> builds on the normalized doses: 8,300+ supplement–drug interactions, per-product percentage of the tolerable upper limit, condition contraindications, and WADA doping flags — every interaction cited to its public-domain source.
+              SuppDB leads with its Safety &amp; Interaction Layer — 8,300+ supplement × drug interactions, per-product % of the tolerable upper limit, condition contraindications and WADA flags — on top of a structured catalog of 18,000+ real supplement &amp; nootropic products from 2,000+ brands, built exclusively from the public NIH Dietary Supplement Label Database (DSLD). Every active ingredient is normalized to milligrams, proprietary blends are flagged where the dose is hidden, and each compound is enriched with NIH PubChem chemistry — with a source label URL on every record so any fact can be re-verified. Every interaction in the <strong>Safety layer</strong> is cited to its public-domain source.
             </p>
           </div>
 
@@ -490,7 +653,7 @@
             </a>
             <a href="#explorer" class="btn btn-outline">
               <span>↓ Sample Explorer</span>
-              <span>115,000+ rows</span>
+              <span>Free sample</span>
             </a>
           </div>
           <p style="margin-top: 16px; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.55;">
@@ -550,11 +713,210 @@
     </div>
   </section>
 
+  <section class="section" id="dataset">
+    <div class="container home-prose">
+      <div class="section-header">
+        <span class="section-diamond"></span>
+        <span>§ 02 · The Dataset · Who It Is For · Row Counts</span>
+        <div class="section-line"></div>
+      </div>
+
+      <h2 class="font-display home-h2">What SuppDB is</h2>
+      <p>
+        SuppDB turns the NIH Dietary Supplement Label Database (DSLD), the public database of supplement labels kept by the U.S. National Institutes of Health, into tables you can query. Each record is one active ingredient on one product label: the brand and product name as printed, the physical form and serving size, the ingredient both as its DSLD ingredient group and as the specific form on the label, its category, and its dose per serving converted to milligrams.
+      </p>
+      <p>
+        Units are converted per substance: mcg and g are scaled, and IU is converted with the factor for that nutrient (Vitamin D 1,000 IU becomes 0.025 mg), not with one flat factor. Ingredients whose dose the label hides inside a proprietary blend are kept and flagged, never dropped or estimated.
+      </p>
+      <p>
+        Chemistry comes from NIH PubChem (CID, molecular formula and weight, canonical SMILES, InChIKey) and reference intakes from the NIH Dietary Reference Intakes. Both are filled only where an official value exists and stay NULL otherwise. Every record keeps its DSLD label ID and the URL of the label page it came from, so any value can be checked against the original label.
+      </p>
+      <p>
+        SuppDB is a label-facts and chemistry dataset. DSLD labels carry no retail price, so there is no price column. Doses are what the label states, not recommendations, and nothing here is medical advice.
+      </p>
+
+      <h2 class="font-display home-h2">Who it is for</h2>
+      <p>Teams that need supplement label data as structured, traceable tables:</p>
+      <ul class="feature-list">
+        <li>Developers of AI health assistants and supplement recommendation apps that need structured dose and chemistry data.</li>
+        <li>Pharmacy, telehealth and supplement-stack apps that check drug interactions and upper limits (with the Safety layer).</li>
+        <li>Builders of ingredient and dose comparison tools, including proprietary-blend transparency.</li>
+        <li>Data scientists assembling machine-learning or RAG corpora over supplement labels.</li>
+        <li>Analysts doing formulation, market and assortment research across brands and ingredient categories.</li>
+        <li>Data engineers who want relational product, brand, compound, synonym and source tables with label-level provenance.</li>
+      </ul>
+
+      <h2 class="font-display home-h2">Row counts</h2>
+      <p>Counts for the full dataset are minimums; the free sample's counts are exact.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>What</th><th>Full dataset</th><th>Free sample</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Supplement products</td><td>18,000+</td><td>300</td></tr>
+            <tr><td>Brands</td><td>2,000+</td><td>218</td></tr>
+            <tr><td>Active-ingredient records</td><td>115,000+</td><td>2,249</td></tr>
+            <tr><td>Proprietary-blend flags</td><td>40,000+</td><td>883</td></tr>
+            <tr><td>Compounds with PubChem chemistry</td><td>4,000+</td><td>50% of rows</td></tr>
+            <tr><td>Interactions (Safety layer)</td><td>8,300+</td><td>30 examples</td></tr>
+            <tr><td>Products over an upper limit (Safety layer)</td><td>1,300+</td><td>26</td></tr>
+            <tr><td>Formats</td><td>SQLite · CSV · JSON</td><td>CSV</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 16px;">
+        The 2026.09 edition holds 18,000+ products from 2,200+ brands, 144,000+ active-ingredient records and 17,000+ distinct compounds. Free sample downloads: <a href="/samples/suppdb_sample.csv" class="home-link">suppdb_sample.csv</a> (2,249 ingredient records from 300 products) and <a href="/samples/interactions_sample.csv" class="home-link">interactions_sample.csv</a> (30 example interactions). The same sample is on <a href="https://www.kaggle.com/datasets/dataengineered/suppdb-supplements-sample" target="_blank" rel="noopener" class="home-link">Kaggle</a> and <a href="https://huggingface.co/datasets/Ichlibitiche/suppdb-supplements-sample" target="_blank" rel="noopener" class="home-link">Hugging Face</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="fields">
+    <div class="container home-prose">
+      <div class="section-header">
+        <span class="section-diamond"></span>
+        <span>§ 03 · Fields · Updates</span>
+        <div class="section-line"></div>
+      </div>
+
+      <h2 class="font-display home-h2">Fields</h2>
+      <p>The free sample is a flat table with one row per active ingredient. These are its main columns; coverage is the share of the full dataset with a value.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Column</th><th>Type</th><th>What it holds</th><th>Coverage</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>product_id</code></td>
+              <td>integer</td>
+              <td>SuppDB product identifier, stable within a snapshot</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td><code>brand</code></td>
+              <td>string</td>
+              <td>Brand or manufacturer as printed on the label</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td><code>product_name</code></td>
+              <td>string</td>
+              <td>Product name as listed on the NIH DSLD label</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td><code>upc_barcode</code></td>
+              <td>string</td>
+              <td>UPC or GTIN barcode; a DSLD placeholder where the label prints none</td>
+              <td>86% real barcodes</td>
+            </tr>
+            <tr>
+              <td><code>form_type</code></td>
+              <td>string</td>
+              <td>Physical form, such as Capsule, Tablet, Powder, Softgel or Liquid</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td><code>serving_size_count</code></td>
+              <td>number</td>
+              <td>Units per serving, such as two capsules</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td><code>servings_per_container</code></td>
+              <td>integer</td>
+              <td>Servings per container, where the label states it</td>
+              <td>85%</td>
+            </tr>
+            <tr>
+              <td><code>ingredient</code></td>
+              <td>string</td>
+              <td>Canonical ingredient name (the DSLD ingredient group), such as Magnesium</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td><code>ingredient_form</code></td>
+              <td>string</td>
+              <td>Specific form as listed on the label, such as Magnesium Bisglycinate</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td><code>ingredient_category</code></td>
+              <td>string</td>
+              <td>DSLD category, such as mineral, vitamin, botanical or amino acid</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td><code>amount_per_serving_mg</code></td>
+              <td>number</td>
+              <td>Dose per serving normalized to milligrams; zero inside a proprietary blend</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td><code>is_proprietary_blend</code></td>
+              <td>0 / 1</td>
+              <td>Set when the label hides the ingredient's dose inside a blend</td>
+              <td>100% (37% set)</td>
+            </tr>
+            <tr>
+              <td><code>recommended_daily_mg</code></td>
+              <td>number</td>
+              <td>NIH DRI recommended daily intake in mg; NULL where none is established</td>
+              <td>~9%</td>
+            </tr>
+            <tr>
+              <td><code>upper_safety_limit_mg</code></td>
+              <td>number</td>
+              <td>NIH DRI tolerable upper intake level in mg; NULL where none is established</td>
+              <td>~7%</td>
+            </tr>
+            <tr>
+              <td><code>pubchem_cid</code></td>
+              <td>integer</td>
+              <td>NIH PubChem Compound ID; NULL for botanicals and multi-component blends</td>
+              <td>~25%</td>
+            </tr>
+            <tr>
+              <td><code>inchikey</code></td>
+              <td>string</td>
+              <td>PubChem InChIKey: the same molecule always has the same key</td>
+              <td>~25%</td>
+            </tr>
+            <tr>
+              <td><code>dsld_label_id</code></td>
+              <td>string</td>
+              <td>NIH DSLD label identifier (provenance)</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td><code>source_url</code></td>
+              <td>string</td>
+              <td>Exact NIH DSLD label URL the record was extracted from</td>
+              <td>100%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 16px;">
+        The sample also has <code>serving_size_unit</code>, <code>molecular_formula</code>, <code>molecular_weight</code>, <code>canonical_smiles</code> and <code>dataset_version</code>, plus three Safety-layer teaser columns per product: <code>product_max_pct_ul</code>, <code>product_over_ul_flag</code> and <code>product_interaction_count</code>. The full snapshot splits the same data into six relational tables (<code>supplement_products</code>, <code>supplement_brands</code>, <code>active_compounds</code>, <code>product_compounds</code>, <code>compound_synonyms</code>, <code>data_sources</code>) as SQLite, CSV and JSON. Every column is described in the <a href="/DATA_DICTIONARY.md" class="home-link">data dictionary</a>.
+      </p>
+
+      <h2 class="font-display home-h2">Updates and editions</h2>
+      <p>
+        The catalog is rebuilt from NIH DSLD on the fifth day of every month. Each run adds newly discovered labels, rebuilds the whole dataset and replaces the download, so buyers always receive the newest monthly build. A run that cannot fetch every listed label fails instead of shipping a short snapshot.
+      </p>
+      <p>
+        Latest edition with published counts: 2026.09, released on 2026-09-18. The free sample is from edition 2026.07. The counts on this page are minimums and are raised by hand when a refresh moves them, never automatically.
+      </p>
+    </div>
+  </section>
+
   <section class="section" id="explorer">
     <div class="container">
       <div class="section-header">
         <span class="section-diamond"></span>
-        <span>§ 02 · Live Ingredient Explorer Preview</span>
+        <span>§ 04 · Live Ingredient Explorer Preview</span>
         <div class="section-line"></div>
         <span>Free Sample Snapshot</span>
       </div>
@@ -658,7 +1020,7 @@
       </p>
 <!-- BEGIN:hub-browse -->
       <p style="text-align: center; margin-top: 18px; font-size: 0.95rem;">
-        Browse every page: <a href="/ingredients/" style="color: var(--accent); text-decoration: underline; font-weight: 600;">514 ingredient monographs</a> &middot; <a href="/products/" style="color: var(--accent); text-decoration: underline; font-weight: 600;">300 product labels</a>
+        Browse every page: <a href="/ingredients/" style="color: var(--accent); text-decoration: underline; font-weight: 600;">513 ingredient monographs</a> &middot; <a href="/products/" style="color: var(--accent); text-decoration: underline; font-weight: 600;">300 product labels</a>
       </p>
       <!-- END:hub-browse -->
     </div>
@@ -668,7 +1030,7 @@
     <div class="container">
       <div class="section-header">
         <span class="section-diamond"></span>
-        <span>§ 03 · Three Ways to Get the Data</span>
+        <span>§ 05 · Three Ways to Get the Data</span>
         <div class="section-line"></div>
         <span>Safety · Catalog · Custom</span>
       </div>
@@ -753,34 +1115,62 @@
         <span>§ FAQ · Frequently Asked Questions</span>
         <div class="section-line"></div>
       </div>
-      <h3 class="font-display" style="font-size: 1.8rem; margin-bottom: 24px;">Technical Supplement &amp; Nootropic Dataset FAQ</h3>
+      <h2 class="font-display" style="font-size: 1.8rem; margin-bottom: 24px;">SuppDB dataset FAQ</h2>
 
       <div style="display: grid; grid-template-columns: 1fr; gap: 20px;">
         <div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
-          <h4 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">How are proprietary blends handled in the SuppDB dataset?</h4>
+          <h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">What is SuppDB?</h3>
           <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-            Every ingredient record features an explicit boolean flag (<code style="color: var(--text-ink);">is_proprietary_blend</code>). When a product lists a proprietary blend, the total blend mass is recorded, and constituent ingredients are linked under the shared blend hierarchy without fabricating unverified individual dosages.
+            SuppDB is a structured dataset of real supplement and nootropic product labels, built only from the public NIH Dietary Supplement Label Database (DSLD). The full snapshot covers 18,000+ products from 2,000+ brands and 115,000+ active-ingredient records. Every dose is normalized to milligrams, and every record carries the DSLD label ID and URL it came from.
           </p>
         </div>
 
         <div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
-          <h4 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">Can I get NIH PubChem CIDs and InChIKeys with every supplement ingredient?</h4>
+          <h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">How are proprietary blends handled?</h3>
           <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-            Yes! We cross-reference every normalized active botanical and chemical compound against NIH PubChem, enriching records with exact PubChem CIDs, molecular weights, canonical SMILES, and unique InChIKeys.
+            When a label hides an ingredient's dose inside a proprietary blend, the ingredient is kept and flagged with is_proprietary_blend = 1, and its amount_per_serving_mg is 0. SuppDB never estimates the hidden dose, so you can count or filter the hidden-dose ingredients instead of losing them.
           </p>
         </div>
 
         <div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
-          <h4 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">What format is the dataset delivered in when I purchase the snapshot?</h4>
+          <h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">Does every ingredient have PubChem chemistry?</h3>
           <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-            The full dataset snapshot ($49) is delivered by email within 24 h as a clean, relational SQLite database (<code style="color: var(--text-ink);">suppdb.sqlite</code>) alongside normalized CSV tables (<code style="color: var(--text-ink);">products.csv</code>, <code style="color: var(--text-ink);">ingredients.csv</code>, and <code style="color: var(--text-ink);">brands.csv</code>) and JSON dumps.
+            No. The PubChem CID, molecular formula, molecular weight, canonical SMILES and InChIKey are filled for about 25% of compounds, the ones PubChem resolves to a single molecule (4,000+ compounds in the full dataset). Botanicals and multi-component blends stay NULL rather than guessed. Rows that share an InChIKey are the same molecule under different label names, so you can group on it.
           </p>
         </div>
 
         <div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
-          <h4 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">Can I download a free sample before licensing the full 18,000+ product dataset?</h4>
+          <h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">What do I receive with the $49 Full Snapshot?</h3>
           <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-            Absolutely. You can download our verified 2,250+ row open sample CSV (<code style="color: var(--text-ink);">samples/suppdb_sample.csv</code>) directly from our landing page or GitHub repository under a Creative Commons license.
+            A ZIP with the relational SQLite database (suppdb_master.sqlite), the six release tables (supplement_products, supplement_brands, active_compounds, compound_synonyms, product_compounds, data_sources) as CSV and as JSON, a starter notebook and the commercial license. The download link is sent by email within 24 hours of payment.
+          </p>
+        </div>
+
+        <div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
+          <h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">What does the $199 Safety &amp; Interaction Layer add?</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+            8,300+ supplement × drug and supplement × supplement interactions, each with severity, effect and a cited public-domain source; the per-product percentage of the tolerable upper limit with over-limit flags (1,300+ products exceed a limit); condition contraindications; and WADA doping flags. It comes as relational SQLite, CSV and JSON and is an instant download after payment. It is reference data, not medical advice.
+          </p>
+        </div>
+
+        <div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
+          <h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">How often is the data updated?</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+            The catalog is rebuilt from NIH DSLD on the fifth day of every month, and buyers always receive the newest monthly build. The latest edition with published counts is 2026.09, released on 2026-09-18; the free sample is from edition 2026.07.
+          </p>
+        </div>
+
+        <div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
+          <h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">Can I try the data before buying?</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+            Yes. The free sample (samples/suppdb_sample.csv) holds 2,249 ingredient records from 300 products and 218 brands, with the columns listed in the field table above, and samples/interactions_sample.csv adds 30 example interactions. The sample is licensed CC BY-NC 4.0 and is also published on Kaggle and Hugging Face.
+          </p>
+        </div>
+
+        <div style="background: var(--card-bg); border: 1px solid var(--rule-color); padding: 24px; border-radius: 6px;">
+          <h3 class="font-display" style="font-size: 1.15rem; color: var(--accent); margin-bottom: 8px;">Can I use SuppDB commercially?</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+            The paid snapshot comes with a commercial license for SuppDB's curated, normalized compilation. The free sample is licensed CC BY-NC 4.0: free to use with attribution, for non-commercial purposes. The underlying facts come from NIH DSLD and NIH PubChem, which are U.S. Government public domain.
           </p>
         </div>
       </div>
@@ -791,10 +1181,10 @@
     <div class="container" style="max-width: 720px; text-align: center;">
       <div class="section-header" style="justify-content: center;">
         <span class="section-diamond"></span>
-        <span>§ 04 · Direct Engineering &amp; Dataset Support</span>
+        <span>§ 06 · Direct Engineering &amp; Dataset Support</span>
         <div class="section-line"></div>
       </div>
-      <h3 class="font-display" style="font-size: 1.8rem;">Have Questions or Need Custom Data?</h3>
+      <h2 class="font-display" style="font-size: 1.8rem;">Have Questions or Need Custom Data?</h2>
       <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
         Whether you need custom schema formats, API access, or enterprise invoicing, reach out directly to our desk at <code>suppdb@dataengineered.io</code>.
       </p>

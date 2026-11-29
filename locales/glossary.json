@@ -1,5 +1,5 @@
 {
-  "_note": "Tokens that stay verbatim in every language (i18n_common.py: a segment made only of these needs no translation). The ingredient names are the homepage ItemList JSON-LD entries, which are data but cannot carry translate=\"no\".",
+  "_note": "Tokens that stay verbatim in every language (i18n_common.py: a segment made only of these needs no translation). The ingredient names are the homepage ItemList JSON-LD entries, which are data but cannot carry translate=\"no\". The column names are the homepage Dataset JSON-LD variableMeasured names (same reason).",
   "keep": [
     "SUPPDB",
     "NIH",
@@ -12,6 +12,24 @@
     "Quercetin",
     "Phytosome",
     "Chromium",
-    "Picolinate"
+    "Picolinate",
+    "product_id",
+    "brand",
+    "product_name",
+    "upc_barcode",
+    "form_type",
+    "serving_size_count",
+    "servings_per_container",
+    "ingredient",
+    "ingredient_form",
+    "ingredient_category",
+    "amount_per_serving_mg",
+    "is_proprietary_blend",
+    "recommended_daily_mg",
+    "upper_safety_limit_mg",
+    "pubchem_cid",
+    "inchikey",
+    "dsld_label_id",
+    "source_url"
   ]
 }

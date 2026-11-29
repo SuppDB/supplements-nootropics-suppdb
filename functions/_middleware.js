@@ -1,8 +1,22 @@
-// Old Cloudflare Pages host -> canonical domain. Exact-host match so branch-preview
-// hosts and the custom domain are never redirected; everything else falls through
-// to the static assets (404.html, _headers, _redirects unchanged).
+// 1. Old Cloudflare Pages host -> canonical domain. Exact-host match so branch-preview
+//    hosts and the custom domain are never redirected.
+// 2. Repo-only files -> the site's normal 404 (below).
+// 3. Alternate spellings of a live ingredient monograph -> that monograph (since
+//    2026-11-28). The sample carried one ingredient under two label spellings, so it had
+//    two pages; scripts/generate_seo_pages.py (INGREDIENT_ALIASES) now folds the alias
+//    into the canonical page and no longer writes the alias page. Each alias slug 301s,
+//    in every locale (and from /x.html or /x/), to the canonical slug in the same locale.
+//    Unconditional: an alias page left on disk is never served.
+// Everything else falls through to the static assets (404.html, _headers, _redirects unchanged).
 const OLD_HOST = "supplements-nootropics-suppdb.pages.dev";
 const NEW_HOST = "suppdb.dataengineered.io";
+const INGREDIENT = /^(\/(?:es|de|fr|pt-br))?\/ingredients\/([a-z0-9-]+)(?:\.html|\/)?$/;
+
+// Alias -> canonical slug. Only slugs with no page of their own; the target must exist.
+// Keep in step with INGREDIENT_ALIASES in scripts/generate_seo_pages.py.
+const ALIASES = {
+  "vitamin-b5-pantothenic-acid": "pantothenic-acid-vitamin-b5",
+};
 
 // Repo-only files. Pages serves the whole repository root, so without this the
 // translation catalogs, the build scripts, their config, the README and dotfiles
@@ -49,6 +63,11 @@ export async function onRequest({ request, env, next }) {
     // A path that cannot exist makes Pages answer with 404.html, as for any unknown URL.
     const missing = await env.ASSETS.fetch(new URL("/__not_found__", url).toString());
     return new Response(missing.body, { status: 404, headers: missing.headers });
+  }
+  const r = INGREDIENT.exec(url.pathname);
+  if (r && Object.prototype.hasOwnProperty.call(ALIASES, r[2])) {
+    url.pathname = `${r[1] || ""}/ingredients/${ALIASES[r[2]]}`;
+    return Response.redirect(url.toString(), 301);
   }
   return next();
 }

@@ -1,0 +1,14 @@
+# English URL paths that stay indexable; every other page matched by "prune" in
+# i18n.config.json is published as noindex, follow and left out of the sitemap.
+# Built 2026-11-28 from Search Console (sc-domain:dataengineered.io, 16 months):
+# pages with 1+ click or 30+ impressions (a localized URL keeps its English page),
+# plus home, documentation, guides and hubs. Add a path here to re-index a page.
+
+# home, documentation, guides, hubs
+/
+/ingredients/
+/products/
+/stats/
+
+# Search Console demand (clicks / impressions, locales that had it)
+/ingredients/creatine                                        # 0 / 63

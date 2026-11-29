@@ -15,6 +15,25 @@ def slugify(text):
     text = re.sub(r'[^a-z0-9]+', '-', text)
     return text.strip('-')
 
+# Ingredient aliases: one ingredient that the sample carries under two label spellings.
+# Each alias is folded into its canonical name before any page is built, so the canonical
+# monograph lists the union of products (a product present under both names is listed once),
+# product pages link to the canonical slug, and no page is written for the alias slug.
+# The data rows keep the label's own spelling (product pages still show it); only the
+# grouping and the links change. The alias's old URL is 301'd to the canonical one
+# (every locale) by ALIASES in functions/_middleware.js: keep the two lists in step.
+# generate_hubs.py reads RETIRED_INGREDIENT_SLUGS so an alias page left on disk is
+# neither listed in a hub nor written to the sitemap.
+INGREDIENT_ALIASES = {
+    "Vitamin B5 (Pantothenic Acid)": "Pantothenic Acid (Vitamin B5)",
+}
+RETIRED_INGREDIENT_SLUGS = frozenset(slugify(a) for a in INGREDIENT_ALIASES)
+
+
+def canonical_ingredient(name):
+    return INGREDIENT_ALIASES.get(name, name)
+
+
 def _num(v):
     try:
         return float(v)
@@ -271,6 +290,12 @@ def main():
                 if ing and len(ing) > 1:
                     ingredients[ing].append(row)
 
+    # Fold each alias into its canonical ingredient. The canonical name's own rows stay
+    # first, so its monograph keeps the same lead row (form, category, PubChem chemistry).
+    for alias, canon in INGREDIENT_ALIASES.items():
+        if alias in ingredients:
+            ingredients[canon].extend(ingredients.pop(alias))
+
     print(f"Loaded {len(products)} distinct products and {len(ingredients)} unique active ingredients from CSV.")
 
     # --- Precompute cross-record metadata used for related-links (siblings, co-occurrence) ---
@@ -309,7 +334,7 @@ def main():
 
     co_occ = defaultdict(Counter)
     for pid, rows in products.items():
-        names = sorted({r.get('ingredient', '').strip() for r in rows
+        names = sorted({canonical_ingredient(r.get('ingredient', '').strip()) for r in rows
                          if _ing_valid(r.get('ingredient', '').strip())})
         for i in range(len(names)):
             for j in range(i + 1, len(names)):
@@ -509,7 +534,7 @@ def main():
         ing_rows_html = ""
         for r in rows:
             ing_name = r.get('ingredient', '').strip()
-            ing_slug = slugify(ing_name)
+            ing_slug = slugify(canonical_ingredient(ing_name))  # an alias links to its canonical page
             ing_form = r.get('ingredient_form', '').strip() or ing_name
             amount = r.get('amount_per_serving_mg', '').strip()
             is_prop = "Yes" if str(r.get('is_proprietary_blend', '')).strip() in ['1', 'true', 'Yes'] else "No"
@@ -860,7 +885,7 @@ def main():
     {ingredient_profile(ing_name, rows, category, formula, weight, inchikey)}
     <div class="grid">
       <div class="card">
-        <h3 style="font-size: 1.3rem; color: var(--accent); margin-bottom: 16px; border-bottom: 1px solid var(--rule-color); padding-bottom: 10px;">NIH PubChem Chemistry</h3>
+        <h2 style="font-size: 1.3rem; color: var(--accent); margin-bottom: 16px; border-bottom: 1px solid var(--rule-color); padding-bottom: 10px;">NIH PubChem Chemistry</h2>
         <div class="metric-row">
           <span style="color:var(--text-muted);">PubChem Record</span>
           <span>{cid_display}</span>
@@ -884,7 +909,7 @@ def main():
       </div>
 
       <div class="card">
-        <h3 style="font-size: 1.3rem; color: var(--accent); margin-bottom: 16px; border-bottom: 1px solid var(--rule-color); padding-bottom: 10px;">Commercial Product Dosages</h3>
+        <h2 style="font-size: 1.3rem; color: var(--accent); margin-bottom: 16px; border-bottom: 1px solid var(--rule-color); padding-bottom: 10px;">Commercial Product Dosages</h2>
         <div style="max-height: 340px; overflow-y: auto; padding-right: 8px;">
           {prod_links_html}
         </div>

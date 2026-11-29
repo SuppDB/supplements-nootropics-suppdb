@@ -29,6 +29,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from seo_common import fit_title, fit_desc
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stats_common import (Site, esc, n, pct, data, svg_hbar, figure, table, section, toc, tiles,
                           article_ld, COPY_JS, STATS_CSS, write_outputs)
 
@@ -269,9 +272,11 @@ def build_page(s, charts):
                     ("forms", "Forms and formula size"), ("forms-detail", "Magnesium and caffeine"), ("brands", "Brands"), ("method", "Method, reuse and citation")])
     tile_html = tiles([("Supplement labels", n(P)), ("Brands", n(s["brands"])), ("Ingredient listings", n(s["rows"])), ("Distinct ingredients", n(s["compounds"])),
                        ("Proprietary blends", f"{s['blend_products_pct']}%"), ("Snapshot", snap)])
-    title_tag = f"Supplement Statistics {snap[:4]} — Most Common Ingredients, Proprietary Blends, Doses vs RDA | SuppDB"
-    desc = (f"Supplements in numbers from {n(P)} NIH DSLD labels: the most common ingredients, share of products using proprietary blends, doses versus the daily reference "
-            f"intake and the upper limit, forms, magnesium forms, caffeine per serving. Free to cite and embed.")
+    # <title> <= 60 and description <= 155 characters (seo_common.TITLE_MAX / DESC_MAX)
+    title_tag = fit_title(f"Supplement Statistics {snap[:4]}",
+                          ["Most Common Ingredients, Proprietary Blends, Doses vs RDA", "Ingredients & Doses"], "SuppDB")
+    desc = fit_desc(f"Supplements in numbers from {n(P)} NIH DSLD labels: top ingredients, proprietary blends, doses vs RDA "
+                    f"and upper limit, magnesium forms, caffeine.")
     ld = article_ld(site, "Dietary supplements in numbers: statistics from the SuppDB label database", desc, FIRST_PUBLISHED,
                     f"{site.base_url}/og-image-v2.png", ["dietary supplements", "nootropics", "proprietary blends", "vitamin doses", "NIH DSLD"])
 

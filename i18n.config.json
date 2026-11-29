@@ -19,5 +19,10 @@
   "not_found": "404.html",
   "sitemap": "sitemap.xml",
   "min_coverage": 0.9,
-  "notranslate": []
+  "notranslate": [],
+  "index": {
+    "prune": ["ingredients/*.html", "products/*.html"],
+    "keep": "scripts/index-keep.txt",
+    "locale_coverage": 1.0
+  }
 }
